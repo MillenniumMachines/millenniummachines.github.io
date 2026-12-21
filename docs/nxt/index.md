@@ -3,7 +3,7 @@
 *[RRF]: RepRapFirmware
 *[DWC]: Duet Web Control
 
-nxt is the successor to [MillenniumOS](../millennium-os/index.md) 0.5.x. Like MillenniumOS, it's an add-on for RepRapFirmware (RRF) that handles work-piece probing, tool changes, toolsetting, spindle and coolant control on a Millennium Machine. It adds a page to Duet Web Control (DWC) with these tabs:
+nxt is the successor to [MillenniumOS](../millennium-os/index.md) 0.5.x. Like MillenniumOS, it's an add-on for RepRapFirmware (RRF) that handles work-piece probing, tool changes, toolsetting, spindle and coolant control on a Millennium Machines mill. It adds a page to Duet Web Control (DWC) with these tabs:
 
 - **Status**: positions, the selected tool and work offset, spindle, probes and machine power.
 - **Configuration**: the touch probe, toolsetter, spindle, coolant outputs and machine power. It replaces MillenniumOS's configuration wizard.
