@@ -1,5 +1,8 @@
 # MillenniumOS
 
+!!! info "nxt replaces MillenniumOS"
+    nxt is the successor to MillenniumOS 0.5.x. New [RRF-Configs](https://github.com/MillenniumMachines/RRF-Configs/releases) releases come with nxt on RRF 3.7.1 instead of MillenniumOS. To move a machine from MillenniumOS to nxt, see [Upgrading from MillenniumOS](../../../nxt/upgrade_from_millenniumos.md). The last releases with MillenniumOS 0.5.1 (on RRF 3.6.1) are [`v12.11.26-stable`](https://github.com/MillenniumMachines/RRF-Configs/releases/tag/v12.11.26-stable) (Milo 1.5) and [`v15.11.26-prerelease`](https://github.com/MillenniumMachines/RRF-Configs/releases/tag/v15.11.26-prerelease) (Milo 1.5, Milo 2.0 and Miley 2.0).
+
 ## What and Why?
 
 The "OS" stands for "Operations System" rather than "Operat*ing* System" - because MillenniumOS implements a system of high-level CNC operations on top of [RRF](https://www.reprapfirmware.org/) **3.5+**.

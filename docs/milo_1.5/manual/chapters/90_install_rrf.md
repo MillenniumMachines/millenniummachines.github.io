@@ -37,6 +37,9 @@ If you have a kit that does _not_ conform to any known specification, please ope
 
 The releases with `mos` in the zip file name contain the latest compatible release of MillenniumOS.
 
+!!! note "Newer releases: Scylla only, with nxt"
+    Releases after `v15.11.26-prerelease` come with [nxt](../../../nxt/index.md), the successor to MillenniumOS, on RRF 3.7.1, and only for the Scylla: see [Installing nxt](../../../nxt/install.md). For a FLY CDYv3 or an SKR3 EZ, use [`v12.11.26-stable`](https://github.com/MillenniumMachines/RRF-Configs/releases/tag/v12.11.26-stable), the last release with zips for those boards, with MillenniumOS 0.5.1 on RRF 3.6.1.
+
 ![View of GitHub Releases page for RRF Config](../img/install_rrf/install_rrf_step_0.png){: .shadow-dark}
 
 ## Extract Configuration Release

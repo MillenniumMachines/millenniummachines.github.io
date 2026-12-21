@@ -41,7 +41,15 @@
 - [Sourcing and Print Guide](./long-john/bom/sourcing_and_print_guide.md)
 - [Assembly Manual](./long-john/assembly_manual/assembly_manual.md)
 
+### [nxt](./nxt/index.md) - Probing, Tool Changes and Toolsetting for RRF 3.7
+
+- [Github Page](https://github.com/MillenniumMachines/MOS-nxt)
+- [Installing nxt](./nxt/install.md)
+- [Upgrading from MillenniumOS](./nxt/upgrade_from_millenniumos.md)
+
 ### [MillenniumOS](./millennium-os/index.md) - An "Operations System" for CNC Machines
+
+nxt replaces MillenniumOS: see [Upgrading from MillenniumOS](./nxt/upgrade_from_millenniumos.md).
 
 - [Github Page](https://github.com/MillenniumMachines/MillenniumOS)
 - [Introduction](./millennium-os/manual/chapters/10_introduction.md)
