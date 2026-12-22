@@ -1,7 +1,7 @@
 # Universal Electronics Box
 
 - [GitHub repository](https://github.com/MillenniumMachines/Universal-Electronics-Box)
-- [Wiring reference (PDF)](https://github.com/MillenniumMachines/Universal-Electronics-Box/blob/main/Millennium%20Universal%20CNC%20wiring%20.pdf)
+- [Wiring reference (PDF)](https://github.com/MillenniumMachines/Universal-Electronics-Box/blob/main/Millennium%20Universal%20CNC%20wiring.pdf)
 - [Sourcing Guide](./bom/sourcing_guide.md)
 - [Printing Guide](./printing/print_guide.md)
 
@@ -21,7 +21,7 @@ The wiring reference is titled **V2 / V1.6 wiring reference** and is intended al
 | --- | --- |
 | BOM and contactor options | [Sourcing Guide](./bom/sourcing_guide.md) |
 | Print profiles and STL quantities | [Printing Guide](./printing/print_guide.md) |
-| Mains, E-stop, PSU, and signal wiring | [Wiring reference (PDF)](https://github.com/MillenniumMachines/Universal-Electronics-Box/blob/main/Millennium%20Universal%20CNC%20wiring%20.pdf) |
+| Mains, E-stop, PSU, and signal wiring | [Wiring reference (PDF)](https://github.com/MillenniumMachines/Universal-Electronics-Box/blob/main/Millennium%20Universal%20CNC%20wiring.pdf) |
 | RRF install, WiFi, E-stop and probe configuration | [Installing RRF](../milo_2.0/install_rrf.md) |
 | STLs, DXFs, master assembly | [GitHub repository](https://github.com/MillenniumMachines/Universal-Electronics-Box) |
 
