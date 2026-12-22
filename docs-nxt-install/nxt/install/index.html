@@ -2425,8 +2425,6 @@ Password: millenniummachines
 <p>In <abbr title="Duet Web Control">DWC</abbr>, open <strong>Control → nxt</strong>.</p>
 <h3 id="configuration">Configuration</h3>
 <p>Open the <strong>Configuration</strong> tab. Each change applies at once, and <strong>Save Configuration</strong> keeps it after a restart.</p>
-<!-- RELEASE-CHECK: the zips' outputs.g (RRF-Configs#68) creates P0, P2, P3 and P4. -->
-
 <ol>
 <li><strong>Board &amp; profile:</strong> set <strong>Platform</strong> to your machine (<code>v2.0-milo</code>, <code>v2.0-miley</code> or <code>v1.5</code>) and <strong>Motor supply</strong> to 24 or 48. nxt then asks whether to apply that platform's homing and sys files: choose <strong>Cancel</strong>. Your configuration's own homing files are the right ones.</li>
 <li>Under <strong>Advanced: boot and board files</strong>, leave <strong>Pack load preference</strong> set to <strong>Off</strong>, and don't use <strong>Apply platform sys files</strong>. Your configuration already sets up the board and the machine. (<a href="#optional-let-nxt-set-up-the-board-and-the-machine">Letting nxt set up the board</a> is the other way, but not with this configuration.)</li>
