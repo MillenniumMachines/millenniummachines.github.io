@@ -2523,7 +2523,7 @@ Password: millenniummachines
 <p>Do these checks in order, with nothing in the spindle and the table clear.</p>
 <h3 id="inputs">Inputs</h3>
 <p>Check every input before you home anything.</p>
-<p><strong>Endstops</strong>: Move each axis away from its sensor first. Then send <code>M119</code> in the console. Each axis should show <code>not stopped</code>. Then trigger each sensor by hand and send <code>M119</code> again: hold a metal object in front of an inductive sensor, or press a microswitch. That axis should now show <code>at min stop</code> or <code>at max stop</code>. If an axis reads the wrong way round, add or remove the <code>!</code> in that axis's <code>M574</code> pin in <code>limits.g</code>, then restart. A microswitch on Y (instead of an inductive sensor) may need the <code>!</code> removed.</p>
+<p><strong>Endstops</strong>: Move each axis away from its sensor first. To move X or Y by hand, turn its ball screw (send <code>M18 X Y</code> first if the motors are holding). Then send <code>M119</code> in the console. Each axis should show <code>not stopped</code>. Then trigger each sensor by hand and send <code>M119</code> again: hold a steel object against the face of an inductive sensor, or press a microswitch. If you can't reach a sensor, turn the axis's ball screw until the sensor sees its target. That axis should now show <code>at min stop</code> or <code>at max stop</code>. If an axis reads the wrong way round, add or remove the <code>!</code> in that axis's <code>M574</code> pin in <code>limits.g</code>, then restart. A microswitch on Y (instead of an inductive sensor) may need the <code>!</code> removed.</p>
 <p><strong>Probe and toolsetter</strong>: send this in the console:</p>
 <div class="highlight"><pre><span></span><code>echo sensors.probes[0].value[0], sensors.probes[1].value[0]
 </code></pre></div>
@@ -2531,7 +2531,7 @@ Password: millenniummachines
 <p>The first value is the touch probe and the second is the toolsetter. Each should read <code>0</code> at rest and <code>1000</code> while you trigger it by hand. If one reads the wrong way round, add or remove the <code>!</code> in the <code>M558</code> pin in <code>touchprobe.g</code> or <code>toolsetter.g</code>, then restart.</p>
 <p><strong>Fan</strong>: check that the cabinet fan runs. If it doesn't, check that the pin in <code>fans.g</code> matches the AUX output it's plugged into: AUX1 is <code>PA_5</code>, AUX0 is <code>PA_4</code>.</p>
 <h3 id="homing">Homing</h3>
-<p>Home one axis at a time, Z first, with a hand on the E-stop. Each axis must move <strong>towards its endstop sensor</strong>. If it moves away from the sensor, press the E-stop and check the motor wiring against the wiring reference.</p>
+<p>Home one axis at a time, Z first, with a hand on the E-stop. Each axis must move <strong>towards its endstop sensor</strong>. If it moves away from the sensor, press the E-stop and check the motor wiring against the wiring reference. If the wiring is right, reverse that motor in <code>drives.g</code> instead: change <code>S1</code> to <code>S0</code>, or <code>S0</code> to <code>S1</code>, in its <code>M569</code> line (<code>P0</code> is X, <code>P1</code> is Y, <code>P2</code> is Z), then restart.</p>
 <p>Turn machine power on first: send <code>M80.9</code> and press <strong>Activate</strong>.</p>
 <ol>
 <li>Home Z: <code>G28 Z</code>. Z moves up.</li>
