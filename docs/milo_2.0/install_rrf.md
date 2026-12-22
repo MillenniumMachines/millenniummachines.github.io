@@ -166,8 +166,8 @@ Safety Net is the release's software emergency stop, and it switches machine pow
 Turn it on:
 
 1. In **Files → System**, rename `estop.g.example` to `estop.g`, and `trigger2.g.example` to `trigger2.g`.
-2. Open **Control → nxt → Configuration**, turn on **Machine Power**, and click **Save Configuration**. nxt switches machine power with `M80.9` and `M81.9`.
-3. Restart the board (send `M999`).
+2. Restart the board (send `M999`). The board reads `estop.g` only as it starts: until it restarts, nxt shows the E-stop input as not set up.
+3. Open **Control → nxt → Configuration**, turn on **Machine Power**, and click **Save Configuration**. nxt switches machine power with `M80.9` and `M81.9`.
 
 With Safety Net on, machine power is **off** after every boot. To turn it on, check the machine is safe, then send `M80.9` and press **Activate**, or press **Activate** on nxt's **Status** tab.
 

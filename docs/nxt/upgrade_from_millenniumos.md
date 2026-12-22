@@ -99,9 +99,11 @@ The new zip's `touchprobe.g.example`, `toolsetter.g` and Safety Net files work a
 
 - If you used a touch probe, rename `touchprobe.g.example` to `touchprobe.g`.
 - If you changed the pin in your old `touchprobe.g` or `toolsetter.g` (adding or removing a `!`), make the same change in the new file.
-- If you used Safety Net, turn it on again: rename `estop.g.example` to `estop.g` and `trigger2.g.example` to `trigger2.g`, and in nxt's **Configuration**, turn on **Machine Power** and click **Save Configuration**.
+- If you used Safety Net, turn it on again: rename `estop.g.example` to `estop.g` and `trigger2.g.example` to `trigger2.g`.
 
-Then restart the board (send `M999`).
+Then restart the board (send `M999`). The board reads these files only as it starts.
+
+If you turned Safety Net on again, open nxt's **Configuration** after the restart, turn on **Machine Power** and click **Save Configuration**. Until the board restarts, nxt shows the E-stop input as not set up.
 
 ---
 
