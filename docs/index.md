@@ -25,7 +25,7 @@
 - [Github Page](https://github.com/MillenniumMachines/Universal-Electronics-Box)
 - [Sourcing Guide](./ueb/bom/sourcing_guide.md)
 - [Printing Guide](./ueb/printing/print_guide.md)
-- [Wiring reference (PDF)](https://github.com/MillenniumMachines/Universal-Electronics-Box/blob/main/Millennium%20Universal%20CNC%20wiring%20.pdf)
+- [Wiring reference (PDF)](https://github.com/MillenniumMachines/Universal-Electronics-Box/blob/main/Millennium%20Universal%20CNC%20wiring.pdf)
 
 ### [Casa](./casa/index.md) - Enclosure for Desktop CNCs
 

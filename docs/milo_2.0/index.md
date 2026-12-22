@@ -12,4 +12,4 @@ Milo V2 is a larger, stiffer evolution of the OpenBuilds MiniMill lineage: movin
 
 This site hosts **sourcing**, **printing**, **firmware**, and **FAQ** pages for Milo / Miley V2. Follow the PDF for the mechanical build.
 
-Electronics are **not** part of the Milo V2 repo. Use the [Universal Electronics Box](../ueb/index.md) documentation for the enclosure BOM, printing, and [wiring reference (PDF)](https://github.com/MillenniumMachines/Universal-Electronics-Box/blob/main/Millennium%20Universal%20CNC%20wiring%20.pdf); STLs and CAD are on [GitHub](https://github.com/MillenniumMachines/Universal-Electronics-Box).
+Electronics are **not** part of the Milo V2 repo. Use the [Universal Electronics Box](../ueb/index.md) documentation for the enclosure BOM, printing, and [wiring reference (PDF)](https://github.com/MillenniumMachines/Universal-Electronics-Box/blob/main/Millennium%20Universal%20CNC%20wiring.pdf); STLs and CAD are on [GitHub](https://github.com/MillenniumMachines/Universal-Electronics-Box).

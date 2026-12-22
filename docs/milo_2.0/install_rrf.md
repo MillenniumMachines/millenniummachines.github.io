@@ -4,7 +4,7 @@
 *[DWC]: Duet Web Control
 *[UEB]: Universal Electronics Box
 
-This page is for Milo 2.0 and Miley 2.0 builds with a BTT Scylla V1.0 mainboard. It works whether your electronics are in the [Universal Electronics Box](../ueb/index.md) (UEB) or in the electronics bay of a [Casa](../casa/index.md) or [Casita (beta)](https://www.printables.com/model/1829378-casita-the-miley-enclosure-beta) enclosure. It assumes the Scylla is wired as in the [UEB wiring reference (PDF)](https://github.com/MillenniumMachines/Universal-Electronics-Box/blob/main/Millennium%20Universal%20CNC%20wiring%20.pdf).
+This page is for Milo 2.0 and Miley 2.0 builds with a BTT Scylla V1.0 mainboard. It works whether your electronics are in the [Universal Electronics Box](../ueb/index.md) (UEB) or in the electronics bay of a [Casa](../casa/index.md) or [Casita (beta)](https://www.printables.com/model/1829378-casita-the-miley-enclosure-beta) enclosure. It assumes the Scylla is wired as in the [UEB wiring reference (PDF)](https://github.com/MillenniumMachines/Universal-Electronics-Box/blob/main/Millennium%20Universal%20CNC%20wiring.pdf).
 
 It takes you from a blank SD card to:
 
@@ -136,7 +136,7 @@ Each zip is set up for its machine. The travel limits and endstops are in `limit
 | Z | -120 to 0 mm, homes up to max | -120 to 0 mm, homes up to max | Z-MAX, `!PD_12` |
 
 !!! note "Endstop connectors"
-    These settings expect the endstops on the Scylla's **X-MIN**, **Y-MAX** and **Z-MAX** connectors, as on page 8 of the [UEB wiring reference (PDF)](https://github.com/MillenniumMachines/Universal-Electronics-Box/blob/main/Millennium%20Universal%20CNC%20wiring%20.pdf). Page 4 of the PDF shows different connectors. Follow page 8.
+    These settings expect the endstops on the Scylla's **X-MIN** (PD11), **Y-MAX** (PD14) and **Z-MAX** (PD12) connectors, as in the [UEB wiring reference (PDF)](https://github.com/MillenniumMachines/Universal-Electronics-Box/blob/main/Millennium%20Universal%20CNC%20wiring.pdf). In copies older than revision 12.06.26, page 4 gives the wrong pins for Y (PA8) and Z (PC7). If you wired from one of those, move the Y and Z endstops to Y-MAX and Z-MAX before you home. Otherwise the axis won't stop at its sensor.
 
 These settings are for the standard TR8×8 leadscrews. Ballscrew (SFK0802) builds need different steps per mm and speeds, which this page doesn't cover. Ask on [Discord](https://discord.gg/ya4UUj7ax2).
 
@@ -154,7 +154,7 @@ To edit a file, go to **Files → System** in DWC and click the file. Make the c
     With the UEB wiring, the Scylla's relay switches the contactor. The release ships Safety Net turned off (`estop.g.example`), so the motors and spindle get **no power** until you turn Safety Net on below and send `M80.9`.
 
 !!! note
-    This section assumes the E-stop is wired as in the current [wiring reference (PDF)](https://github.com/MillenniumMachines/Universal-Electronics-Box/blob/main/Millennium%20Universal%20CNC%20wiring%20.pdf): the E-stop signal goes to the Scylla's **X-MAX** connector (PC6) and GND.
+    This section assumes the E-stop is wired as in the current [wiring reference (PDF)](https://github.com/MillenniumMachines/Universal-Electronics-Box/blob/main/Millennium%20Universal%20CNC%20wiring.pdf): the E-stop signal goes to the Scylla's **X-MAX** connector (PC6) and GND.
 
 Safety Net is the release's software emergency stop, and it switches machine power. When the E-stop is pressed, the Scylla opens its onboard relay and halts. In the wiring reference, that relay is in the contactor circuit (page 3), so the motors and spindle lose power.
 
