@@ -2495,8 +2495,8 @@ Password: millenniummachines
 <p>Turn it on:</p>
 <ol>
 <li>In <strong>Files → System</strong>, rename <code>estop.g.example</code> to <code>estop.g</code>, and <code>trigger2.g.example</code> to <code>trigger2.g</code>.</li>
+<li>Restart the board (send <code>M999</code>). The board reads <code>estop.g</code> only as it starts: until it restarts, nxt shows the E-stop input as not set up.</li>
 <li>Open <strong>Control → nxt → Configuration</strong>, turn on <strong>Machine Power</strong>, and click <strong>Save Configuration</strong>. nxt switches machine power with <code>M80.9</code> and <code>M81.9</code>.</li>
-<li>Restart the board (send <code>M999</code>).</li>
 </ol>
 <p>With Safety Net on, machine power is <strong>off</strong> after every boot. To turn it on, check the machine is safe, then send <code>M80.9</code> and press <strong>Activate</strong>, or press <strong>Activate</strong> on nxt's <strong>Status</strong> tab.</p>
 <p>Then test it:</p>

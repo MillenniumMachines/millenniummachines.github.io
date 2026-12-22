@@ -2273,9 +2273,10 @@
 <ul>
 <li>If you used a touch probe, rename <code>touchprobe.g.example</code> to <code>touchprobe.g</code>.</li>
 <li>If you changed the pin in your old <code>touchprobe.g</code> or <code>toolsetter.g</code> (adding or removing a <code>!</code>), make the same change in the new file.</li>
-<li>If you used Safety Net, turn it on again: rename <code>estop.g.example</code> to <code>estop.g</code> and <code>trigger2.g.example</code> to <code>trigger2.g</code>, and in nxt's <strong>Configuration</strong>, turn on <strong>Machine Power</strong> and click <strong>Save Configuration</strong>.</li>
+<li>If you used Safety Net, turn it on again: rename <code>estop.g.example</code> to <code>estop.g</code> and <code>trigger2.g.example</code> to <code>trigger2.g</code>.</li>
 </ul>
-<p>Then restart the board (send <code>M999</code>).</p>
+<p>Then restart the board (send <code>M999</code>). The board reads these files only as it starts.</p>
+<p>If you turned Safety Net on again, open nxt's <strong>Configuration</strong> after the restart, turn on <strong>Machine Power</strong> and click <strong>Save Configuration</strong>. Until the board restarts, nxt shows the E-stop input as not set up.</p>
 <hr />
 <h2 id="check-the-machine-and-finish-the-setup">Check the machine and finish the setup</h2>
 <ol>
