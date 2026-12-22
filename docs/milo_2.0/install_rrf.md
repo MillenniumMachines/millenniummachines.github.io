@@ -207,7 +207,7 @@ Do these checks in order, with nothing in the spindle and the table clear.
 
 Check every input before you home anything.
 
-**Endstops**: Move each axis away from its sensor first. Then send `M119` in the console. Each axis should show `not stopped`. Then trigger each sensor by hand and send `M119` again: hold a metal object in front of an inductive sensor, or press a microswitch. That axis should now show `at min stop` or `at max stop`. If an axis reads the wrong way round, add or remove the `!` in that axis's `M574` pin in `limits.g`, then restart. A microswitch on Y (instead of an inductive sensor) may need the `!` removed.
+**Endstops**: Move each axis away from its sensor first. To move X or Y by hand, turn its ball screw (send `M18 X Y` first if the motors are holding). Then send `M119` in the console. Each axis should show `not stopped`. Then trigger each sensor by hand and send `M119` again: hold a steel object against the face of an inductive sensor, or press a microswitch. If you can't reach a sensor, turn the axis's ball screw until the sensor sees its target. That axis should now show `at min stop` or `at max stop`. If an axis reads the wrong way round, add or remove the `!` in that axis's `M574` pin in `limits.g`, then restart. A microswitch on Y (instead of an inductive sensor) may need the `!` removed.
 
 **Probe and toolsetter**: send this in the console:
 
@@ -223,7 +223,7 @@ The first value is the touch probe and the second is the toolsetter. Each should
 
 ### Homing
 
-Home one axis at a time, Z first, with a hand on the E-stop. Each axis must move **towards its endstop sensor**. If it moves away from the sensor, press the E-stop and check the motor wiring against the wiring reference.
+Home one axis at a time, Z first, with a hand on the E-stop. Each axis must move **towards its endstop sensor**. If it moves away from the sensor, press the E-stop and check the motor wiring against the wiring reference. If the wiring is right, reverse that motor in `drives.g` instead: change `S1` to `S0`, or `S0` to `S1`, in its `M569` line (`P0` is X, `P1` is Y, `P2` is Z), then restart.
 
 Turn machine power on first: send `M80.9` and press **Activate**.
 
