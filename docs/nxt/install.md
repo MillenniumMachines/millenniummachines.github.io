@@ -138,7 +138,6 @@ In DWC, open **Control → nxt**.
 
 Open the **Configuration** tab. Each change applies at once, and **Save Configuration** keeps it after a restart.
 
-<!-- RELEASE-CHECK: the zips' outputs.g (RRF-Configs#68) creates P0, P2, P3 and P4. -->
 
 1. **Board & profile:** set **Platform** to your machine (`v2.0-milo`, `v2.0-miley` or `v1.5`) and **Motor supply** to 24 or 48. nxt then asks whether to apply that platform's homing and sys files: choose **Cancel**. Your configuration's own homing files are the right ones.
 2. Under **Advanced: boot and board files**, leave **Pack load preference** set to **Off**, and don't use **Apply platform sys files**. Your configuration already sets up the board and the machine. ([Letting nxt set up the board](#optional-let-nxt-set-up-the-board-and-the-machine) is the other way, but not with this configuration.)

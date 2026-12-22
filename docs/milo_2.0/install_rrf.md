@@ -142,7 +142,6 @@ These settings are for the standard TR8×8 leadscrews. Ballscrew (SFK0802) build
 
 The [checks below](#check-inputs-and-motion-before-first-use) confirm these settings on your machine. Don't home or move any axis until you reach those checks.
 
-<!-- RELEASE-CHECK: the zips' outputs.g (RRF-Configs#68). -->
 `outputs.g` sets up the Scylla's AUX0, AUX2, COOLANT and MIST outputs, so nxt can use them for coolant and your own macros. AUX1 runs the cabinet fan (`fans.g`).
 
 Machine power stays off until you turn on Safety Net ([Emergency stop (Safety Net)](#emergency-stop-safety-net)).
