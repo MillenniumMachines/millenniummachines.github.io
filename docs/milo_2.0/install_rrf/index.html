@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../img/millennium-machines-icon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -61,7 +61,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1300,7 +1300,7 @@
   
   
     <li class="md-nav__item">
-      <a href="https://github.com/MillenniumMachines/Universal-Electronics-Box/blob/main/Millennium%20Universal%20CNC%20wiring%20.pdf" class="md-nav__link">
+      <a href="https://github.com/MillenniumMachines/Universal-Electronics-Box/blob/main/Millennium%20Universal%20CNC%20wiring.pdf" class="md-nav__link">
         
   
   
@@ -2204,7 +2204,7 @@
 
 
 <h1 id="installing-rrf">Installing <abbr title="RepRapFirmware">RRF</abbr></h1>
-<p>This page is for Milo 2.0 and Miley 2.0 builds with a BTT Scylla V1.0 mainboard. It works whether your electronics are in the <a href="../../ueb/">Universal Electronics Box</a> (<abbr title="Universal Electronics Box">UEB</abbr>) or in the electronics bay of a <a href="../../casa/">Casa</a> or <a href="https://www.printables.com/model/1829378-casita-the-miley-enclosure-beta">Casita (beta)</a> enclosure. It assumes the Scylla is wired as in the <a href="https://github.com/MillenniumMachines/Universal-Electronics-Box/blob/main/Millennium%20Universal%20CNC%20wiring%20.pdf"><abbr title="Universal Electronics Box">UEB</abbr> wiring reference (PDF)</a>.</p>
+<p>This page is for Milo 2.0 and Miley 2.0 builds with a BTT Scylla V1.0 mainboard. It works whether your electronics are in the <a href="../../ueb/">Universal Electronics Box</a> (<abbr title="Universal Electronics Box">UEB</abbr>) or in the electronics bay of a <a href="../../casa/">Casa</a> or <a href="https://www.printables.com/model/1829378-casita-the-miley-enclosure-beta">Casita (beta)</a> enclosure. It assumes the Scylla is wired as in the <a href="https://github.com/MillenniumMachines/Universal-Electronics-Box/blob/main/Millennium%20Universal%20CNC%20wiring.pdf"><abbr title="Universal Electronics Box">UEB</abbr> wiring reference (PDF)</a>.</p>
 <p>It takes you from a blank SD card to:</p>
 <ul>
 <li>RepRapFirmware (<abbr title="RepRapFirmware">RRF</abbr>) installed on the Scylla</li>
@@ -2334,7 +2334,7 @@ Password: millenniummachines
 </table>
 <div class="admonition note">
 <p class="admonition-title">Endstop connectors</p>
-<p>These settings expect the endstops on the Scylla's <strong>X-MIN</strong>, <strong>Y-MAX</strong> and <strong>Z-MAX</strong> connectors, as on page 8 of the <a href="https://github.com/MillenniumMachines/Universal-Electronics-Box/blob/main/Millennium%20Universal%20CNC%20wiring%20.pdf"><abbr title="Universal Electronics Box">UEB</abbr> wiring reference (PDF)</a>. Page 4 of the PDF shows different connectors. Follow page 8.</p>
+<p>These settings expect the endstops on the Scylla's <strong>X-MIN</strong> (PD11), <strong>Y-MAX</strong> (PD14) and <strong>Z-MAX</strong> (PD12) connectors, as in the <a href="https://github.com/MillenniumMachines/Universal-Electronics-Box/blob/main/Millennium%20Universal%20CNC%20wiring.pdf"><abbr title="Universal Electronics Box">UEB</abbr> wiring reference (PDF)</a>.</p>
 </div>
 <p>These settings are for the standard TR8×8 leadscrews. Ballscrew (SFK0802) builds need different steps per mm and speeds, which this page doesn't cover. Ask on <a href="https://discord.gg/ya4UUj7ax2">Discord</a>.</p>
 <p>The <a href="#check-inputs-and-motion-before-first-use">checks below</a> confirm these settings on your machine. Don't home or move any axis until you reach those checks.</p>
@@ -2348,7 +2348,7 @@ Password: millenniummachines
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>This section assumes the E-stop is wired as in the current <a href="https://github.com/MillenniumMachines/Universal-Electronics-Box/blob/main/Millennium%20Universal%20CNC%20wiring%20.pdf">wiring reference (PDF)</a>: the E-stop signal goes to the Scylla's <strong>X-MAX</strong> connector (PC6) and GND.</p>
+<p>This section assumes the E-stop is wired as in the current <a href="https://github.com/MillenniumMachines/Universal-Electronics-Box/blob/main/Millennium%20Universal%20CNC%20wiring.pdf">wiring reference (PDF)</a>: the E-stop signal goes to the Scylla's <strong>X-MAX</strong> connector (PC6) and GND.</p>
 </div>
 <p>Safety Net is the release's software emergency stop, and it switches machine power. When the E-stop is pressed, the Scylla opens its onboard relay and halts. In the wiring reference, that relay is in the contactor circuit (page 3), so the motors and spindle lose power.</p>
 <div class="admonition warning">
