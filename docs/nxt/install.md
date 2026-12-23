@@ -110,7 +110,7 @@ M587 S"your WiFi SSID" P"your WiFi password"
 
 A green line means it worked.
 
-Next, tell RRF to join that network instead of running its own. Go to **Files → System**, right-click `network.g.example`, choose **Rename**, and rename it to `network.g`.
+Next, tell RRF to join that network instead of running its own. Go to **Files → Explorer**, open the `sys` folder, right-click `network.g.example`, choose **Rename**, and rename it to `network.g`.
 
 For a static IP address and other network settings, see `M552`, `M553`, `M554` and `M586` in the [Duet3D G-code documentation](https://docs.duet3d.com/User_manual/Reference/Gcodes).
 

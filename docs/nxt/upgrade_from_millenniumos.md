@@ -65,7 +65,7 @@ The machine is now on its own `Milo` WiFi network, with you connected to it.
 ## Bring your files across
 
 <!-- BENCH-CHECK 3: check that nxt-user-vars.g doesn't exist yet at this point (nothing writes it before Configuration is saved), so the import runs at the next boot. -->
-In DWC, go to **Files → System** and click **Upload System Files**. Upload these from your backup:
+In DWC, go to **Files → Explorer**, open the `sys` folder and click the upload button (the cloud). Upload these from your backup:
 
 1. `mos-user-vars.g`.
 2. `user-config.g`, after you've checked it on your computer: delete any `M950` lines that set up coolant, mist or AUX outputs. The new `outputs.g` sets them up, and a second `M950` for the same pin fails at boot.
@@ -77,7 +77,7 @@ Then restart the board (send `M999`). As it starts, nxt imports your MillenniumO
 Open **Control → nxt → Configuration**. The touch probe, toolsetter and spindle should show your MillenniumOS values.
 
 !!! tip "If the settings didn't come across"
-    nxt imports only when there's no `nxt-user-vars.g` yet, so it won't import after its Configuration has been saved. To import again, delete `nxt-user-vars.g` in **Files → System** and restart. nxt's settings then start from your MillenniumOS values again.
+    nxt imports only when there's no `nxt-user-vars.g` yet, so it won't import after its Configuration has been saved. To import again, delete `nxt-user-vars.g` from the `sys` folder in **Files → Explorer** and restart. nxt's settings then start from your MillenniumOS values again.
 
 ---
 
@@ -89,7 +89,7 @@ The WiFi module was updated, and it may have lost your network's name and passwo
 M587 S"your WiFi SSID" P"your WiFi password"
 ```
 
-A green line means it worked. Then, in **Files → System**, upload `network.g` from your backup, or if you didn't have one, rename `network.g.example` to `network.g`. Restart the board (send `M999`): it joins your network. [Join your WiFi network](./install.md#join-your-wifi-network-optional) says how to find its address.
+A green line means it worked. Then, in the `sys` folder, upload `network.g` from your backup, or if you didn't have one, rename `network.g.example` to `network.g`. Restart the board (send `M999`): it joins your network. [Join your WiFi network](./install.md#join-your-wifi-network-optional) says how to find its address.
 
 ---
 

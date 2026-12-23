@@ -112,7 +112,7 @@ A green line means it worked:
 
 ![DWC console after M587](./img/install_rrf/install_rrf_step_4.png){: .shadow-dark}
 
-Next, tell RRF to join that network instead of running its own. Go to **Files → System**, right-click `network.g.example`, choose **Rename**, and rename it to `network.g`:
+Next, tell RRF to join that network instead of running its own. Go to **Files → Explorer**, open the `sys` folder, right-click `network.g.example`, choose **Rename**, and rename it to `network.g`:
 
 ![Renaming network.g.example to network.g](./img/install_rrf/install_rrf_step_5.png){: .shadow-dark}
 
@@ -146,7 +146,7 @@ The [checks below](#check-inputs-and-motion-before-first-use) confirm these sett
 
 Machine power stays off until you turn on Safety Net ([Emergency stop (Safety Net)](#emergency-stop-safety-net)).
 
-To edit a file, go to **Files → System** in DWC and click the file. Make the change and click **Save**.
+To edit a file, go to **Files → Explorer** in DWC, open the `sys` folder and click the file. Make the change and click **Save**.
 
 ---
 
@@ -165,7 +165,7 @@ Safety Net is the release's software emergency stop, and it switches machine pow
 
 Turn it on:
 
-1. In **Files → System**, rename `estop.g.example` to `estop.g`, and `trigger2.g.example` to `trigger2.g`.
+1. In **Files → Explorer**, open the `sys` folder. Rename `estop.g.example` to `estop.g`, and `trigger2.g.example` to `trigger2.g`.
 2. Restart the board (send `M999`). The board reads `estop.g` only as it starts: until it restarts, nxt shows the E-stop input as not set up.
 3. Open **Control → nxt → Configuration**, turn on **Machine Power**, and click **Save Configuration**. nxt switches machine power with `M80.9` and `M81.9`.
 
