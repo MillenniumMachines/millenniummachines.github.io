@@ -2249,7 +2249,7 @@
 <hr />
 <h2 id="bring-your-files-across">Bring your files across</h2>
 <!-- BENCH-CHECK 3: check that nxt-user-vars.g doesn't exist yet at this point (nothing writes it before Configuration is saved), so the import runs at the next boot. -->
-<p>In <abbr title="Duet Web Control">DWC</abbr>, go to <strong>Files → System</strong> and click <strong>Upload System Files</strong>. Upload these from your backup:</p>
+<p>In <abbr title="Duet Web Control">DWC</abbr>, go to <strong>Files → Explorer</strong>, open the <code>sys</code> folder and click the upload button (the cloud). Upload these from your backup:</p>
 <ol>
 <li><code>mos-user-vars.g</code>.</li>
 <li><code>user-config.g</code>, after you've checked it on your computer: delete any <code>M950</code> lines that set up coolant, mist or AUX outputs. The new <code>outputs.g</code> sets them up, and a second <code>M950</code> for the same pin fails at boot.</li>
@@ -2259,14 +2259,14 @@
 <p>Open <strong>Control → nxt → Configuration</strong>. The touch probe, toolsetter and spindle should show your MillenniumOS values.</p>
 <div class="admonition tip">
 <p class="admonition-title">If the settings didn't come across</p>
-<p>nxt imports only when there's no <code>nxt-user-vars.g</code> yet, so it won't import after its Configuration has been saved. To import again, delete <code>nxt-user-vars.g</code> in <strong>Files → System</strong> and restart. nxt's settings then start from your MillenniumOS values again.</p>
+<p>nxt imports only when there's no <code>nxt-user-vars.g</code> yet, so it won't import after its Configuration has been saved. To import again, delete <code>nxt-user-vars.g</code> from the <code>sys</code> folder in <strong>Files → Explorer</strong> and restart. nxt's settings then start from your MillenniumOS values again.</p>
 </div>
 <hr />
 <h2 id="join-your-wifi-network-again">Join your WiFi network again</h2>
 <p>The WiFi module was updated, and it may have lost your network's name and password. Send this in the console (with your network name and password):</p>
 <div class="highlight"><pre><span></span><code><span class="nb">M587 </span>S"your WiFi SSID" P"your WiFi password"
 </code></pre></div>
-<p>A green line means it worked. Then, in <strong>Files → System</strong>, upload <code>network.g</code> from your backup, or if you didn't have one, rename <code>network.g.example</code> to <code>network.g</code>. Restart the board (send <code>M999</code>): it joins your network. <a href="../install/#join-your-wifi-network-optional">Join your WiFi network</a> says how to find its address.</p>
+<p>A green line means it worked. Then, in the <code>sys</code> folder, upload <code>network.g</code> from your backup, or if you didn't have one, rename <code>network.g.example</code> to <code>network.g</code>. Restart the board (send <code>M999</code>): it joins your network. <a href="../install/#join-your-wifi-network-optional">Join your WiFi network</a> says how to find its address.</p>
 <hr />
 <h2 id="touch-probe-toolsetter-and-safety-net">Touch probe, toolsetter and Safety Net</h2>
 <p>The new zip's <code>touchprobe.g.example</code>, <code>toolsetter.g</code> and Safety Net files work as before, so set them up the same way:</p>

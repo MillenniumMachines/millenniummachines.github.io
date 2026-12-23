@@ -2427,7 +2427,7 @@ Password: millenniummachines
 </code></pre></div>
 <p>A green line means it worked:</p>
 <p><img alt="DWC console after M587" class="shadow-dark" src="../img/install_rrf/install_rrf_step_4.png" /></p>
-<p>Next, tell <abbr title="RepRapFirmware">RRF</abbr> to join that network instead of running its own. Go to <strong>Files → System</strong>, right-click <code>network.g.example</code>, choose <strong>Rename</strong>, and rename it to <code>network.g</code>:</p>
+<p>Next, tell <abbr title="RepRapFirmware">RRF</abbr> to join that network instead of running its own. Go to <strong>Files → Explorer</strong>, open the <code>sys</code> folder, right-click <code>network.g.example</code>, choose <strong>Rename</strong>, and rename it to <code>network.g</code>:</p>
 <p><img alt="Renaming network.g.example to network.g" class="shadow-dark" src="../img/install_rrf/install_rrf_step_5.png" /></p>
 <p>For a static IP address and other network settings, see <code>M552</code>, <code>M553</code>, <code>M554</code> and <code>M586</code> in the <a href="https://docs.duet3d.com/User_manual/Reference/Gcodes">Duet3D G-code documentation</a>.</p>
 <p>Restart the board (send <code>M999</code>). It now joins your network. To find its address, look in your router's list of connected devices, or <a href="https://teamgloomy.github.io/putty.html">connect to the board over USB</a> with a terminal program and watch for the IP address as it connects.</p>
@@ -2476,7 +2476,7 @@ Password: millenniummachines
 <p>The <a href="#check-inputs-and-motion-before-first-use">checks below</a> confirm these settings on your machine. Don't home or move any axis until you reach those checks.</p>
 <p><code>outputs.g</code> sets up the Scylla's AUX0, AUX2, COOLANT and MIST outputs, so nxt can use them for coolant and your own macros. AUX1 runs the cabinet fan (<code>fans.g</code>).</p>
 <p>Machine power stays off until you turn on Safety Net (<a href="#emergency-stop-safety-net">Emergency stop (Safety Net)</a>).</p>
-<p>To edit a file, go to <strong>Files → System</strong> in <abbr title="Duet Web Control">DWC</abbr> and click the file. Make the change and click <strong>Save</strong>.</p>
+<p>To edit a file, go to <strong>Files → Explorer</strong> in <abbr title="Duet Web Control">DWC</abbr>, open the <code>sys</code> folder and click the file. Make the change and click <strong>Save</strong>.</p>
 <hr />
 <h2 id="emergency-stop-safety-net">Emergency stop (Safety Net)</h2>
 <div class="admonition warning">
@@ -2494,7 +2494,7 @@ Password: millenniummachines
 </div>
 <p>Turn it on:</p>
 <ol>
-<li>In <strong>Files → System</strong>, rename <code>estop.g.example</code> to <code>estop.g</code>, and <code>trigger2.g.example</code> to <code>trigger2.g</code>.</li>
+<li>In <strong>Files → Explorer</strong>, open the <code>sys</code> folder. Rename <code>estop.g.example</code> to <code>estop.g</code>, and <code>trigger2.g.example</code> to <code>trigger2.g</code>.</li>
 <li>Restart the board (send <code>M999</code>). The board reads <code>estop.g</code> only as it starts: until it restarts, nxt shows the E-stop input as not set up.</li>
 <li>Open <strong>Control → nxt → Configuration</strong>, turn on <strong>Machine Power</strong>, and click <strong>Save Configuration</strong>. nxt switches machine power with <code>M80.9</code> and <code>M81.9</code>.</li>
 </ol>

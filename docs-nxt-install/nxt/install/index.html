@@ -2406,7 +2406,7 @@ Password: millenniummachines
 <div class="highlight"><pre><span></span><code><span class="nb">M587 </span>S"your WiFi SSID" P"your WiFi password"
 </code></pre></div>
 <p>A green line means it worked.</p>
-<p>Next, tell <abbr title="RepRapFirmware">RRF</abbr> to join that network instead of running its own. Go to <strong>Files → System</strong>, right-click <code>network.g.example</code>, choose <strong>Rename</strong>, and rename it to <code>network.g</code>.</p>
+<p>Next, tell <abbr title="RepRapFirmware">RRF</abbr> to join that network instead of running its own. Go to <strong>Files → Explorer</strong>, open the <code>sys</code> folder, right-click <code>network.g.example</code>, choose <strong>Rename</strong>, and rename it to <code>network.g</code>.</p>
 <p>For a static IP address and other network settings, see <code>M552</code>, <code>M553</code>, <code>M554</code> and <code>M586</code> in the <a href="https://docs.duet3d.com/User_manual/Reference/Gcodes">Duet3D G-code documentation</a>.</p>
 <p>Restart the board (send <code>M999</code>). It now joins your network. To find its address, look in your router's list of connected devices, or <a href="https://teamgloomy.github.io/putty.html">connect to the board over USB</a> with a terminal program and watch for the IP address as it connects.</p>
 <div class="admonition warning">
