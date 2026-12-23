@@ -65,6 +65,22 @@ sys/
 www/
 ```
 
+### If your Scylla has the WiFi/Ethernet adapter
+
+Some Scyllas have TeamGloomy's [ESP32 WiFi/Ethernet adapter](https://teamgloomy.github.io/adapters_esp32eth.html), with an Ethernet port, in place of the WiFi module. It needs its own firmware. Before the first boot, open `sys/board.txt` on the SD card in a text editor and change this line:
+
+```
+wifi.moduleType = esp32
+```
+
+to:
+
+```
+wifi.moduleType = esp32eth
+```
+
+Without this change, the `Milo` network in the next step never appears.
+
 ---
 
 ## First boot
@@ -123,6 +139,17 @@ Restart the board (send `M999`). It now joins your network. To find its address,
 !!! warning
     If DWC asks to install updates, click **Yes**. This flashes the WiFi module twice: once when you click Yes, and again when the board restarts.
 
+### Ethernet
+
+With the WiFi/Ethernet adapter, you can use its Ethernet port instead of WiFi. You don't need `M587`:
+
+1. Plug in the Ethernet cable. Without it you can't reach the board after the restart.
+2. In the `sys` folder, rename `network.g.example` to `network.g` if you haven't already, then click the file to edit it.
+3. Change the line `M552 S1` to `M552 S1 P"ethernet"`, and click **Save**.
+4. Restart the board (send `M999`). Look for its new address in your router's list of connected devices.
+
+If you can't reach the board, take out the SD card, change the line back to `M552 S1` on your computer, and start again.
+
 ---
 
 ## What the configuration sets up
@@ -142,7 +169,7 @@ These settings are for the standard TR8×8 leadscrews. Ballscrew (SFK0802) build
 
 The [checks below](#check-inputs-and-motion-before-first-use) confirm these settings on your machine. Don't home or move any axis until you reach those checks.
 
-`outputs.g` sets up the Scylla's AUX0, AUX2, COOLANT and MIST outputs, so nxt can use them for coolant and your own macros. AUX1 runs the cabinet fan (`fans.g`).
+`outputs.g` sets up the Scylla's AUX0, AUX2, COOLANT and MIST outputs, so nxt can use them for coolant and your own macros. AUX1 runs the cabinet fan (`fans.g`). `outputs.g` also sets up an LED strip on the RGB header, for nxt's RGB light.
 
 Machine power stays off until you turn on Safety Net ([Emergency stop (Safety Net)](#emergency-stop-safety-net)).
 

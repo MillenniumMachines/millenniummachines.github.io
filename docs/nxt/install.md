@@ -65,13 +65,28 @@ sys/
 www/
 ```
 
+### If your Scylla has the WiFi/Ethernet adapter
+
+Some Scyllas have TeamGloomy's [ESP32 WiFi/Ethernet adapter](https://teamgloomy.github.io/adapters_esp32eth.html), with an Ethernet port, in place of the WiFi module. It needs its own firmware. Before the first boot, open `sys/board.txt` on the SD card in a text editor and change this line:
+
+```
+wifi.moduleType = esp32
+```
+
+to:
+
+```
+wifi.moduleType = esp32eth
+```
+
+Without this change, the `Milo` network in the next step never appears.
+
 ---
 
 ## First boot
 
 Eject the SD card, put it in the Scylla, and power the board. It installs RRF, updates the WiFi module, restarts, and then starts a WiFi network called `Milo`.
 
-<!-- BENCH-CHECK 1: time the first boot with an nxt zip, and check firmware.bin becomes firmware.cur. -->
 !!! note "Please be patient"
     The first boot can take 5–10 minutes. When the `Milo` network appears, it's done.
 
@@ -95,7 +110,6 @@ Then open [http://192.168.40.1](http://192.168.40.1) in a browser. Note that thi
 
 DWC is where you will control the machine from. nxt has its own page in it, under **Control → nxt**.
 
-<!-- BENCH-CHECK 2: check that nxt is listed and running after the first boot, with no plugin step. -->
 If **nxt** isn't under **Control**, go to **Settings → Plugins** and start it.
 
 ---
@@ -118,6 +132,17 @@ Restart the board (send `M999`). It now joins your network. To find its address,
 
 !!! warning
     If DWC asks to install updates, click **Yes**. This flashes the WiFi module twice: once when you click Yes, and again when the board restarts.
+
+### Ethernet
+
+With the WiFi/Ethernet adapter, you can use its Ethernet port instead of WiFi. You don't need `M587`:
+
+1. Plug in the Ethernet cable. Without it you can't reach the board after the restart.
+2. In the `sys` folder, rename `network.g.example` to `network.g` if you haven't already, then click the file to edit it.
+3. Change the line `M552 S1` to `M552 S1 P"ethernet"`, and click **Save**.
+4. Restart the board (send `M999`). Look for its new address in your router's list of connected devices.
+
+If you can't reach the board, take out the SD card, change the line back to `M552 S1` on your computer, and start again.
 
 ---
 
@@ -146,7 +171,8 @@ Open the **Configuration** tab. Each change applies at once, and **Save Configur
 5. **Toolsetter** (if you have one): choose the sensor **Toolsetter** and turn it on. Leave its position empty: with a touch probe, Calibration measures it. Its polarity is set in `toolsetter.g`: set **Invert pin** to match it, as for the touch probe. The release's `toolsetter.g` has the `!`, so **Invert pin** is on unless you removed it.
 6. **Outputs: Coolant and Fans:** if you have mist or flood coolant, choose its output: **Mist (P4)** or **Coolant (P3)**, the Scylla's MIST and COOLANT outputs. Then turn on **Enable Coolant Control Feature**.
 7. **Machine Power:** turn it on if you turned on Safety Net in the checks above.
-8. Click **Save Configuration**.
+8. **RGB / Work Light** (if you have an LED strip on the Scylla's RGB header): turn it on and set **LED strip count**. The configuration sets up a NeoPixel (WS2812) RGB strip of up to 60 LEDs, so nxt's strip type and colour order settings don't change it. For another strip, see the comments in `outputs.g`.
+9. Click **Save Configuration**.
 
 ### Calibration
 
