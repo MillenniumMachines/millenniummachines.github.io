@@ -22,18 +22,17 @@ Coming from MillenniumOS? Follow [Upgrading from MillenniumOS](./upgrade_from_mi
 
 ## Choose your zip
 
-<!-- RELEASE-CHECK: link the RRF-Configs release with the nxt zips and put its tag in place of RELEASE-TAG on this page. -->
-Open the [`RELEASE-TAG`](https://github.com/MillenniumMachines/RRF-Configs/releases) release of RRF-Configs. Under **Assets**, download the zip that matches your machine and your motor power supply:
+Open the [`v23.12.26-prerelease`](https://github.com/MillenniumMachines/RRF-Configs/releases/tag/v23.12.26-prerelease) release of RRF-Configs. Under **Assets**, download the zip that matches your machine and your motor power supply:
 
 - Milo 2.0:
-    - 24V: `rrf-milo-v2.0-milo-scylla-v1.0-24v-RELEASE-TAG.zip`
-    - 48V: `rrf-milo-v2.0-milo-scylla-v1.0-48v-RELEASE-TAG.zip`
+    - 24V: `rrf-milo-v2.0-milo-scylla-v1.0-24v-v23.12.26-prerelease.zip`
+    - 48V: `rrf-milo-v2.0-milo-scylla-v1.0-48v-v23.12.26-prerelease.zip`
 - Miley 2.0:
-    - 24V: `rrf-milo-v2.0-miley-scylla-v1.0-24v-RELEASE-TAG.zip`
-    - 48V: `rrf-milo-v2.0-miley-scylla-v1.0-48v-RELEASE-TAG.zip`
+    - 24V: `rrf-milo-v2.0-miley-scylla-v1.0-24v-v23.12.26-prerelease.zip`
+    - 48V: `rrf-milo-v2.0-miley-scylla-v1.0-48v-v23.12.26-prerelease.zip`
 - Milo 1.5, LDO kit:
-    - 24V: `rrf-milo-v1.5-ldo-kit-scylla-v1.0-24v-RELEASE-TAG.zip`
-    - 48V: `rrf-milo-v1.5-ldo-kit-scylla-v1.0-48v-RELEASE-TAG.zip`
+    - 24V: `rrf-milo-v1.5-ldo-kit-scylla-v1.0-24v-v23.12.26-prerelease.zip`
+    - 48V: `rrf-milo-v1.5-ldo-kit-scylla-v1.0-48v-v23.12.26-prerelease.zip`
 
 24V or 48V is the voltage of the power supply that feeds the Scylla's motor drivers. If you aren't sure, check the label on that power supply.
 

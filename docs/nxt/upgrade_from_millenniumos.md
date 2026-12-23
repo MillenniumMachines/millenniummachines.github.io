@@ -64,7 +64,6 @@ The machine is now on its own `Milo` WiFi network, with you connected to it.
 
 ## Bring your files across
 
-<!-- BENCH-CHECK 3: check that nxt-user-vars.g doesn't exist yet at this point (nothing writes it before Configuration is saved), so the import runs at the next boot. -->
 In DWC, go to **Files → Explorer**, open the `sys` folder and click the upload button (the cloud). Upload these from your backup:
 
 1. `mos-user-vars.g`.
@@ -111,17 +110,3 @@ If you turned Safety Net on again, open nxt's **Configuration** after the restar
 
 1. Check the machine as in [Check the machine](./install.md#check-the-machine). The new configuration may differ from your old one, so don't skip the homing and travel checks.
 2. Follow [First nxt setup](./install.md#first-nxt-setup). Most of the Configuration is already filled in: check it, set the **Platform**, choose **Cancel** when nxt asks to apply the platform's files, and check the coolant outputs. Then do the Calibration steps and download nxt's CAM posts.
-
----
-
-## Upgrading without a new SD card
-
-<!-- BENCH-CHECK 4: this route is untested. Test it from a MillenniumOS 0.5.1 card, or remove this section, before the page goes live. -->
-!!! warning "Untested"
-    The steps above, with a new SD card, are the tested way to upgrade. This way hasn't been tested yet.
-
-You can also upload the new zip to the card in the machine: in DWC, **Files → System → Upload System Files**, and choose the zip. It replaces the configuration files, except `user-config.g`, `network.g` and the files you renamed from `.example`. DWC then asks to install updates: click **Yes**. This flashes the WiFi module twice: once when you click Yes, and again when the board restarts.
-
-Before the board restarts, check `user-config.g` for `M950` lines as in [Bring your files across](#bring-your-files-across). MillenniumOS's files stay on the card, and nxt imports your settings from `mos-user-vars.g` at its first boot. Then continue from [Join your WiFi network again](#join-your-wifi-network-again): your `network.g` is still on the card.
-
-If you used Safety Net, your old `estop.g` and `trigger2.g` stay on the card too. The old `estop.g` sets up the E-stop as input 1 (`M950 J1`), and nxt checks input 0 unless you tell it otherwise. In nxt's **Configuration**, under **Machine Power**, set **E-stop input** to **gpIn 1** and click **Save Configuration**. Or delete both files and turn Safety Net on again from the new examples, as in [Touch probe, toolsetter and Safety Net](#touch-probe-toolsetter-and-safety-net).
