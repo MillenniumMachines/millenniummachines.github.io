@@ -1838,17 +1838,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#upgrading-without-a-new-sd-card" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Upgrading without a new SD card
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -2161,17 +2150,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#upgrading-without-a-new-sd-card" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Upgrading without a new SD card
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -2248,7 +2226,6 @@
 <p>The machine is now on its own <code>Milo</code> WiFi network, with you connected to it.</p>
 <hr />
 <h2 id="bring-your-files-across">Bring your files across</h2>
-<!-- BENCH-CHECK 3: check that nxt-user-vars.g doesn't exist yet at this point (nothing writes it before Configuration is saved), so the import runs at the next boot. -->
 <p>In <abbr title="Duet Web Control">DWC</abbr>, go to <strong>Files → Explorer</strong>, open the <code>sys</code> folder and click the upload button (the cloud). Upload these from your backup:</p>
 <ol>
 <li><code>mos-user-vars.g</code>.</li>
@@ -2283,16 +2260,6 @@
 <li>Check the machine as in <a href="../install/#check-the-machine">Check the machine</a>. The new configuration may differ from your old one, so don't skip the homing and travel checks.</li>
 <li>Follow <a href="../install/#first-nxt-setup">First nxt setup</a>. Most of the Configuration is already filled in: check it, set the <strong>Platform</strong>, choose <strong>Cancel</strong> when nxt asks to apply the platform's files, and check the coolant outputs. Then do the Calibration steps and download nxt's CAM posts.</li>
 </ol>
-<hr />
-<h2 id="upgrading-without-a-new-sd-card">Upgrading without a new SD card</h2>
-<!-- BENCH-CHECK 4: this route is untested. Test it from a MillenniumOS 0.5.1 card, or remove this section, before the page goes live. -->
-<div class="admonition warning">
-<p class="admonition-title">Untested</p>
-<p>The steps above, with a new SD card, are the tested way to upgrade. This way hasn't been tested yet.</p>
-</div>
-<p>You can also upload the new zip to the card in the machine: in <abbr title="Duet Web Control">DWC</abbr>, <strong>Files → System → Upload System Files</strong>, and choose the zip. It replaces the configuration files, except <code>user-config.g</code>, <code>network.g</code> and the files you renamed from <code>.example</code>. <abbr title="Duet Web Control">DWC</abbr> then asks to install updates: click <strong>Yes</strong>. This flashes the WiFi module twice: once when you click Yes, and again when the board restarts.</p>
-<p>Before the board restarts, check <code>user-config.g</code> for <code>M950</code> lines as in <a href="#bring-your-files-across">Bring your files across</a>. MillenniumOS's files stay on the card, and nxt imports your settings from <code>mos-user-vars.g</code> at its first boot. Then continue from <a href="#join-your-wifi-network-again">Join your WiFi network again</a>: your <code>network.g</code> is still on the card.</p>
-<p>If you used Safety Net, your old <code>estop.g</code> and <code>trigger2.g</code> stay on the card too. The old <code>estop.g</code> sets up the E-stop as input 1 (<code>M950 J1</code>), and nxt checks input 0 unless you tell it otherwise. In nxt's <strong>Configuration</strong>, under <strong>Machine Power</strong>, set <strong>E-stop input</strong> to <strong>gpIn 1</strong> and click <strong>Save Configuration</strong>. Or delete both files and turn Safety Net on again from the new examples, as in <a href="#touch-probe-toolsetter-and-safety-net">Touch probe, toolsetter and Safety Net</a>.</p>
 
 
 
