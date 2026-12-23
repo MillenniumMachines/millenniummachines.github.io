@@ -1017,6 +1017,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Extract it to the SD card">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#if-your-scylla-has-the-wifiethernet-adapter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If your Scylla has the WiFi/Ethernet adapter
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1049,6 +1066,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Join your WiFi network (optional)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ethernet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ethernet
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2187,6 +2221,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Extract it to the SD card">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#if-your-scylla-has-the-wifiethernet-adapter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If your Scylla has the WiFi/Ethernet adapter
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2219,6 +2270,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Join your WiFi network (optional)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ethernet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ethernet
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2398,6 +2466,14 @@ macros/
 sys/
 www/
 </code></pre></div>
+<h3 id="if-your-scylla-has-the-wifiethernet-adapter">If your Scylla has the WiFi/Ethernet adapter</h3>
+<p>Some Scyllas have TeamGloomy's <a href="https://teamgloomy.github.io/adapters_esp32eth.html">ESP32 WiFi/Ethernet adapter</a>, with an Ethernet port, in place of the WiFi module. It needs its own firmware. Before the first boot, open <code>sys/board.txt</code> on the SD card in a text editor and change this line:</p>
+<div class="highlight"><pre><span></span><code>wifi.moduleType = esp32
+</code></pre></div>
+<p>to:</p>
+<div class="highlight"><pre><span></span><code>wifi.moduleType = esp32eth
+</code></pre></div>
+<p>Without this change, the <code>Milo</code> network in the next step never appears.</p>
 <hr />
 <h2 id="first-boot">First boot</h2>
 <p>Eject the SD card, put it in the Scylla, and power the board. It installs <abbr title="RepRapFirmware">RRF</abbr>, updates the WiFi module, restarts, and then starts a WiFi network called <code>Milo</code>.</p>
@@ -2435,6 +2511,15 @@ Password: millenniummachines
 <p class="admonition-title">Warning</p>
 <p>If <abbr title="Duet Web Control">DWC</abbr> asks to install updates, click <strong>Yes</strong>. This flashes the WiFi module twice: once when you click Yes, and again when the board restarts.</p>
 </div>
+<h3 id="ethernet">Ethernet</h3>
+<p>With the WiFi/Ethernet adapter, you can use its Ethernet port instead of WiFi. You don't need <code>M587</code>:</p>
+<ol>
+<li>Plug in the Ethernet cable. Without it you can't reach the board after the restart.</li>
+<li>In the <code>sys</code> folder, rename <code>network.g.example</code> to <code>network.g</code> if you haven't already, then click the file to edit it.</li>
+<li>Change the line <code>M552 S1</code> to <code>M552 S1 P"ethernet"</code>, and click <strong>Save</strong>.</li>
+<li>Restart the board (send <code>M999</code>). Look for its new address in your router's list of connected devices.</li>
+</ol>
+<p>If you can't reach the board, take out the SD card, change the line back to <code>M552 S1</code> on your computer, and start again.</p>
 <hr />
 <h2 id="what-the-configuration-sets-up">What the configuration sets up</h2>
 <p>Each zip is set up for its machine. The travel limits and endstops are in <code>limits.g</code>:</p>
@@ -2474,7 +2559,7 @@ Password: millenniummachines
 </div>
 <p>These settings are for the standard TR8×8 leadscrews. Ballscrew (SFK0802) builds need different steps per mm and speeds, which this page doesn't cover. Ask on <a href="https://discord.gg/ya4UUj7ax2">Discord</a>.</p>
 <p>The <a href="#check-inputs-and-motion-before-first-use">checks below</a> confirm these settings on your machine. Don't home or move any axis until you reach those checks.</p>
-<p><code>outputs.g</code> sets up the Scylla's AUX0, AUX2, COOLANT and MIST outputs, so nxt can use them for coolant and your own macros. AUX1 runs the cabinet fan (<code>fans.g</code>).</p>
+<p><code>outputs.g</code> sets up the Scylla's AUX0, AUX2, COOLANT and MIST outputs, so nxt can use them for coolant and your own macros. AUX1 runs the cabinet fan (<code>fans.g</code>). <code>outputs.g</code> also sets up an LED strip on the RGB header, for nxt's RGB light.</p>
 <p>Machine power stays off until you turn on Safety Net (<a href="#emergency-stop-safety-net">Emergency stop (Safety Net)</a>).</p>
 <p>To edit a file, go to <strong>Files → Explorer</strong> in <abbr title="Duet Web Control">DWC</abbr>, open the <code>sys</code> folder and click the file. Make the change and click <strong>Save</strong>.</p>
 <hr />
