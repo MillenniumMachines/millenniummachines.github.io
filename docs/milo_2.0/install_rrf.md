@@ -136,7 +136,7 @@ Each zip is set up for its machine. The travel limits and endstops are in `limit
 | Z | -120 to 0 mm, homes up to max | -120 to 0 mm, homes up to max | Z-MAX, `!PD_12` |
 
 !!! note "Endstop connectors"
-    These settings expect the endstops on the Scylla's **X-MIN** (PD11), **Y-MAX** (PD14) and **Z-MAX** (PD12) connectors, as in the [UEB wiring reference (PDF)](https://github.com/MillenniumMachines/Universal-Electronics-Box/blob/main/Millennium%20Universal%20CNC%20wiring.pdf). In copies older than revision 12.06.26, page 4 gives the wrong pins for Y (PA8) and Z (PC7). If you wired from one of those, move the Y and Z endstops to Y-MAX and Z-MAX before you home. Otherwise the axis won't stop at its sensor.
+    These settings expect the endstops on the Scylla's **X-MIN** (PD11), **Y-MAX** (PD14) and **Z-MAX** (PD12) connectors, as in the [UEB wiring reference (PDF)](https://github.com/MillenniumMachines/Universal-Electronics-Box/blob/main/Millennium%20Universal%20CNC%20wiring.pdf).
 
 These settings are for the standard TR8×8 leadscrews. Ballscrew (SFK0802) builds need different steps per mm and speeds, which this page doesn't cover. Ask on [Discord](https://discord.gg/ya4UUj7ax2).
 
