@@ -8,20 +8,20 @@ This page is for Milo 2.0 and Miley 2.0 builds with a BTT Scylla V1.0 mainboard.
 
 It takes you from a blank SD card to:
 
-- RepRapFirmware (RRF) installed on the Scylla
-- Duet Web Control (DWC), the machine's web interface, on your WiFi network
-- the Milo 2.0 or Miley 2.0 configuration
+- RepRapFirmware (RRF) 3.7.1 installed on the Scylla
+- Duet Web Control (DWC) 3.7.1, the machine's web interface, on your WiFi network
+- the Milo 2.0 or Miley 2.0 configuration, with [nxt](../nxt/index.md)
 - the emergency stop, touch probe and toolsetter set up
 - endstops, homing and travel limits checked before first use
 
 !!! warning "Prerelease for testing"
-    The Milo 2.0 and Miley 2.0 configurations are a prerelease for testing, and not yet tested on every machine. If something doesn't work, or you have a suggestion, open an issue in [RRF-Configs](https://github.com/MillenniumMachines/RRF-Configs/issues).
+    The Milo 2.0 and Miley 2.0 configurations are a prerelease for testing, and not yet tested on every machine. nxt 0.7.0 is a release candidate. If something doesn't work, or you have a suggestion, open an issue in [RRF-Configs](https://github.com/MillenniumMachines/RRF-Configs/issues) or [MOS-nxt](https://github.com/MillenniumMachines/MOS-nxt/issues).
 
 !!! note "Public Beta"
     The RRF configurations are released as a public beta. As outlined in the repository, we take no responsibility or liability for any loss or damage caused to you or others from the use of this software, which is provided as-is.
 
-!!! info "Coming next: nxt"
-    This page sets up MillenniumOS 0.5.x, the current release. Its successor, **nxt** ([MOS-nxt](https://github.com/MillenniumMachines/MOS-nxt)), is in development and not released yet. nxt needs RRF 3.7. This page installs RRF 3.6.1, so moving to nxt later will include a firmware upgrade.
+!!! info "Coming from MillenniumOS?"
+    This page installs nxt, the successor to MillenniumOS 0.5.x. If your machine runs MillenniumOS, follow [Upgrading from MillenniumOS](../nxt/upgrade_from_millenniumos.md) instead: it keeps your settings.
 
 ---
 
@@ -36,18 +36,18 @@ You need a freshly formatted SD card of up to 32GB, class 4 or higher.
 
 ## Download the configuration release
 
-Open the [`v15.11.26-prerelease`](https://github.com/MillenniumMachines/RRF-Configs/releases/tag/v15.11.26-prerelease) release of RRF-Configs. Under **Assets**, download the Scylla zip that matches your machine and your motor power supply:
+Open the [`v23.12.26-prerelease`](https://github.com/MillenniumMachines/RRF-Configs/releases/tag/v23.12.26-prerelease) release of RRF-Configs. Under **Assets**, download the Scylla zip that matches your machine and your motor power supply:
 
 - Milo 2.0:
-    - 24V: `rrf-milo-v2.0-milo-scylla-v1.0-24v-v15.11.26-prerelease.zip`
-    - 48V: `rrf-milo-v2.0-milo-scylla-v1.0-48v-v15.11.26-prerelease.zip`
+    - 24V: `rrf-milo-v2.0-milo-scylla-v1.0-24v-v23.12.26-prerelease.zip`
+    - 48V: `rrf-milo-v2.0-milo-scylla-v1.0-48v-v23.12.26-prerelease.zip`
 - Miley 2.0:
-    - 24V: `rrf-milo-v2.0-miley-scylla-v1.0-24v-v15.11.26-prerelease.zip`
-    - 48V: `rrf-milo-v2.0-miley-scylla-v1.0-48v-v15.11.26-prerelease.zip`
+    - 24V: `rrf-milo-v2.0-miley-scylla-v1.0-24v-v23.12.26-prerelease.zip`
+    - 48V: `rrf-milo-v2.0-miley-scylla-v1.0-48v-v23.12.26-prerelease.zip`
 
 Don't download **Source code**. It isn't laid out for an SD card.
 
-The zip contains RRF 3.6.1 for the Scylla, firmware for its WiFi module, a Milo 2.0 or Miley 2.0 configuration, and MillenniumOS.
+The zip contains RRF 3.7.1 for the Scylla, firmware for its WiFi module, DWC 3.7.1, a Milo 2.0 or Miley 2.0 configuration, and nxt.
 
 ---
 
@@ -63,6 +63,22 @@ macros/
 sys/
 www/
 ```
+
+### If your Scylla has the WiFi/Ethernet adapter
+
+Some Scyllas have TeamGloomy's [ESP32 WiFi/Ethernet adapter](https://teamgloomy.github.io/adapters_esp32eth.html), with an Ethernet port, in place of the WiFi module. It needs its own firmware. Before the first boot, open `sys/board.txt` on the SD card in a text editor and change this line:
+
+```
+wifi.moduleType = esp32
+```
+
+to:
+
+```
+wifi.moduleType = esp32eth
+```
+
+Without this change, the `Milo` network in the next step never appears.
 
 ---
 
@@ -95,8 +111,7 @@ You should see a screen like this. DWC is where you will control the machine fro
 
 ![Duet Web Control](./img/install_rrf/install_rrf_step_3.png){: .shadow-dark}
 
-!!! warning "Cancel the MillenniumOS wizard for now"
-    When DWC connects, the MillenniumOS configuration wizard opens. **Cancel it.** You'll run it after the checks on this page, in [Installing MillenniumOS](../millennium-os/manual/chapters/20_installation.md#configuration-wizard). It may open again after a restart. Cancel it each time until then.
+nxt has its own page in DWC, under **Control → nxt**. You'll set it up after the checks on this page.
 
 ---
 
@@ -112,7 +127,7 @@ A green line means it worked:
 
 ![DWC console after M587](./img/install_rrf/install_rrf_step_4.png){: .shadow-dark}
 
-Next, tell RRF to join that network instead of running its own. Go to **Files → System**, right-click `network.g.example`, choose **Rename**, and rename it to `network.g`:
+Next, tell RRF to join that network instead of running its own. Go to **Files → Explorer**, open the `sys` folder, right-click `network.g.example`, choose **Rename**, and rename it to `network.g`:
 
 ![Renaming network.g.example to network.g](./img/install_rrf/install_rrf_step_5.png){: .shadow-dark}
 
@@ -122,6 +137,17 @@ Restart the board (send `M999`). It now joins your network. To find its address,
 
 !!! warning
     If DWC asks to install updates, click **Yes**. This flashes the WiFi module twice: once when you click Yes, and again when the board restarts.
+
+### Ethernet
+
+With the WiFi/Ethernet adapter, you can use its Ethernet port instead of WiFi. You don't need `M587`:
+
+1. Plug in the Ethernet cable. Without it you can't reach the board after the restart.
+2. In the `sys` folder, rename `network.g.example` to `network.g` if you haven't already, then click the file to edit it.
+3. Change the line `M552 S1` to `M552 S1 P"ethernet"`, and click **Save**.
+4. Restart the board (send `M999`). Look for its new address in your router's list of connected devices.
+
+If you can't reach the board, take out the SD card, change the line back to `M552 S1` on your computer, and start again.
 
 ---
 
@@ -142,9 +168,11 @@ These settings are for the standard TR8×8 leadscrews. Ballscrew (SFK0802) build
 
 The [checks below](#check-inputs-and-motion-before-first-use) confirm these settings on your machine. Don't home or move any axis until you reach those checks.
 
+`outputs.g` sets up the Scylla's AUX0, AUX2, COOLANT and MIST outputs, so nxt can use them for coolant and your own macros. AUX1 runs the cabinet fan (`fans.g`). `outputs.g` also sets up an LED strip on the RGB header, for nxt's RGB light.
+
 Machine power stays off until you turn on Safety Net ([Emergency stop (Safety Net)](#emergency-stop-safety-net)).
 
-To edit a file, go to **Files → System** in DWC and click the file. Make the change and click **Save**.
+To edit a file, go to **Files → Explorer** in DWC, open the `sys` folder and click the file. Make the change and click **Save**.
 
 ---
 
@@ -163,10 +191,11 @@ Safety Net is the release's software emergency stop, and it switches machine pow
 
 Turn it on:
 
-1. In **Files → System**, rename `estop.g.example` to `estop.g`, and `trigger2.g.example` to `trigger2.g`.
-2. Restart the board (send `M999`).
+1. In **Files → Explorer**, open the `sys` folder. Rename `estop.g.example` to `estop.g`, and `trigger2.g.example` to `trigger2.g`.
+2. Restart the board (send `M999`). The board reads `estop.g` only as it starts: until it restarts, nxt shows the E-stop input as not set up.
+3. Open **Control → nxt → Configuration**, turn on **Machine Power**, and click **Save Configuration**. nxt switches machine power with `M80.9` and `M81.9`.
 
-With Safety Net on, machine power is **off** after every boot. To turn it on, send `M80.9`, check the machine is safe, and press **Activate**. Once MillenniumOS is configured, it asks you this at every boot.
+With Safety Net on, machine power is **off** after every boot. To turn it on, check the machine is safe, then send `M80.9` and press **Activate**, or press **Activate** on nxt's **Status** tab.
 
 Then test it:
 
@@ -204,7 +233,7 @@ Do these checks in order, with nothing in the spindle and the table clear.
 
 Check every input before you home anything.
 
-**Endstops**: Move each axis away from its sensor first. Then send `M119` in the console. Each axis should show `not stopped`. Then trigger each sensor by hand and send `M119` again: hold a metal object in front of an inductive sensor, or press a microswitch. That axis should now show `at min stop` or `at max stop`. If an axis reads the wrong way round, add or remove the `!` in that axis's `M574` pin in `limits.g`, then restart. A microswitch on Y (instead of an inductive sensor) may need the `!` removed.
+**Endstops**: Move each axis away from its sensor first. To move X or Y by hand, turn its leadscrew (send `M18 X Y` first if the motors are holding). Then send `M119` in the console. Each axis should show `not stopped`. Then trigger each sensor by hand and send `M119` again: hold a steel object against the face of an inductive sensor, or press a microswitch. If you can't reach a sensor, turn the axis's leadscrew until the sensor sees its target. That axis should now show `at min stop` or `at max stop`. If an axis reads the wrong way round, add or remove the `!` in that axis's `M574` pin in `limits.g`, then restart. A microswitch on Y (instead of an inductive sensor) may need the `!` removed.
 
 **Probe and toolsetter**: send this in the console:
 
@@ -220,7 +249,7 @@ The first value is the touch probe and the second is the toolsetter. Each should
 
 ### Homing
 
-Home one axis at a time, Z first, with a hand on the E-stop. Each axis must move **towards its endstop sensor**. If it moves away from the sensor, press the E-stop and check the motor wiring against the wiring reference.
+Home one axis at a time, Z first, with a hand on the E-stop. Each axis must move **towards its endstop sensor**. If it moves away from the sensor, press the E-stop and check the motor wiring against the wiring reference. If the wiring is right, reverse that motor in `drives.g` instead: change `S1` to `S0`, or `S0` to `S1`, in its `M569` line (`P0` is X, `P1` is Y, `P2` is Z), then restart.
 
 Turn machine power on first: send `M80.9` and press **Activate**.
 
@@ -253,9 +282,6 @@ Restart, send `M80.9` and press **Activate**, home again, and repeat the check u
 
 ---
 
-## Next: Configuring MillenniumOS
+## Next: setting up nxt
 
-Your machine is now running RRF with a 2.0 configuration. The release includes MillenniumOS 0.5.1. Run the [configuration wizard](../millennium-os/manual/chapters/20_installation.md#configuration-wizard) next.
-
-!!! note
-    MillenniumOS 0.5.x is the current release. Its successor, [MOS-nxt](https://github.com/MillenniumMachines/MOS-nxt), is not released yet. When it is, this page will gain a MOS-nxt path.
+Your machine is now running RRF 3.7.1 with a 2.0 configuration and nxt. Set nxt up next: [First nxt setup](../nxt/install.md#first-nxt-setup).

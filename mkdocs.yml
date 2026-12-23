@@ -51,6 +51,10 @@ nav:
   - "Long John Toolsetter":
     - Sourcing and Print Guild: long-john/bom/sourcing_and_print_guide.md
     - Assembly Manual: long-john/assembly_manual/assembly_manual.md
+  - nxt:
+    - Overview: nxt/index.md
+    - Installing nxt: nxt/install.md
+    - Upgrading from MillenniumOS: nxt/upgrade_from_millenniumos.md
   - MillenniumOS:
     - Introduction: millennium-os/manual/chapters/10_introduction.md
     - Installation: millennium-os/manual/chapters/20_installation.md

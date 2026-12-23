@@ -1,5 +1,8 @@
 # Installing MillenniumOS
 
+!!! info "nxt replaces MillenniumOS"
+    nxt is the successor to MillenniumOS 0.5.x. New [RRF-Configs](https://github.com/MillenniumMachines/RRF-Configs/releases) releases come with nxt on RRF 3.7.1 instead of MillenniumOS. To move a machine from MillenniumOS to nxt, see [Upgrading from MillenniumOS](../../../nxt/upgrade_from_millenniumos.md). The last releases with MillenniumOS 0.5.1 (on RRF 3.6.1) are [`v12.11.26-stable`](https://github.com/MillenniumMachines/RRF-Configs/releases/tag/v12.11.26-stable) (Milo 1.5) and [`v15.11.26-prerelease`](https://github.com/MillenniumMachines/RRF-Configs/releases/tag/v15.11.26-prerelease) (Milo 1.5, Milo 2.0 and Miley 2.0).
+
 !!! warning "Beta Software"
     MillenniumOS is currently in early public release. It has been tested by early LDO kit owners as well as those who have self-sourced their Milos, and members of the Millennium Machines development team. Please expect bugs and keep a hand near your emergency stop until you are happy that you understand how the system works.
 
@@ -8,7 +11,7 @@ MillenniumOS for RRF is distributed as a **single Zip file** that contains every
 ## RRF Installation
 
 !!! note "Milo 2.0 and Miley 2.0"
-    If RRF isn't installed on your Milo 2.0 or Miley 2.0 yet, follow [Installing RRF](../../../milo_2.0/install_rrf.md) first. It installs RRF with MillenniumOS and a Milo 2.0 or Miley 2.0 configuration.
+    [Installing RRF](../../../milo_2.0/install_rrf.md) now installs nxt, not MillenniumOS. The Milo 2.0 and Miley 2.0 zips in [`v15.11.26-prerelease`](https://github.com/MillenniumMachines/RRF-Configs/releases/tag/v15.11.26-prerelease) are the last with MillenniumOS.
 
 !!! note
     If you installed one of our [RRF Configurations](https://github.com/MillenniumMachines/RRF-Configs/releases) that contains MillenniumOS, then you may not need to follow everything in this guide. If you start RRF and a MillenniumOS configuration wizard appears, then MillenniumOS is already installed. It just needs to be [configured](#configuration)!
