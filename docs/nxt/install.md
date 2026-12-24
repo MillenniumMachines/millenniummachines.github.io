@@ -22,6 +22,21 @@ Coming from MillenniumOS? Follow [Upgrading from MillenniumOS](./upgrade_from_mi
 
 ## Choose your zip
 
+Check which machine you have:
+
+<div class="machine-grid" markdown>
+
+![Milo 2.0, with the X motor on the end of the X axis](../milo_2.0/img/milo-2.0.jpg)
+**Milo 2.0:** the whole X axis moves. The X motor is on the end of it.
+
+![Miley 2.0, with its table on fixed X rails](../milo_2.0/img/miley-2.0.jpg)
+**Miley 2.0:** only the table moves, on fixed rails. The X motor is underneath.
+
+![Milo 1.5, on a base of aluminium extrusions](../milo_1.5/img/milo-1.5.jpg)
+**Milo 1.5:** the base and column are made of aluminium extrusions.
+
+</div>
+
 Open the [`v23.12.26-prerelease`](https://github.com/MillenniumMachines/RRF-Configs/releases/tag/v23.12.26-prerelease) release of RRF-Configs. Under **Assets**, download the zip that matches your machine and your motor power supply:
 
 - Milo 2.0:
