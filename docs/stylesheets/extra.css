@@ -27,3 +27,21 @@
 .md-typeset table:not([class]) {
     display: table;
 }
+
+/* Pictures of the machines side by side: three across, two on a phone. */
+.md-typeset .machine-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0.8rem;
+}
+
+.md-typeset .machine-grid > p {
+  margin: 0;
+  font-size: 0.7rem;
+}
+
+.md-typeset .machine-grid img {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.4rem;
+}
