@@ -12,7 +12,7 @@ What changes:
 - nxt has its own CAM posts. MillenniumOS's post isn't for nxt.
 
 !!! warning "Prerelease for testing"
-    nxt 0.7.0 is a release candidate, and the configurations that come with it are a prerelease for testing. Keep your old SD card as it is until nxt works on your machine.
+    nxt 0.7.0 is a release candidate, and the configurations that come with it are a prerelease for testing. Keep your backup until nxt works on your machine.
 
 ---
 
@@ -36,44 +36,69 @@ Some things you set up again in nxt, as part of [First nxt setup](./install.md#f
 
 ---
 
+## Connect to your SD card
+
+You keep using the SD card you have. You copy its files to your computer as a backup, then copy the new files onto it.
+
+You can do both over the network with FTP, so the card stays in the machine:
+
+1. FTP is off in the MillenniumOS configurations. Send this in the console to turn it on until the next restart:
+
+    ```gcode
+    M586 P1 S1
+    ```
+
+2. Set up FileZilla with TeamGloomy's [FileZilla guide](https://teamgloomy.github.io/filezilla.html), and connect. The host is the address you open DWC with, without `http://`. The card's files are on the **Remote site** side.
+
+Or turn the machine off, and put the card in your computer. The steps below are the same.
+
+---
+
 ## Back up your SD card
 
-Turn the machine off, take out the SD card, and copy everything on it to a folder on your computer. Then put the card away and use a new one: if anything goes wrong, you can go back to it.
-
-From the backup, you'll need these files from the `sys` folder, if they're there:
-
-- `mos-user-vars.g`: your MillenniumOS settings.
-- `network.g`: your WiFi network settings.
-- `user-config.g`: your own additions, such as calibrated steps per mm (`M92`) and backlash (`M425`).
-- `touchprobe.g` and `toolsetter.g`: only to see whether you changed a pin. You'll make the same change in the new files.
-
-`estop.g` and `trigger2.g` stay behind: the new zip has its own, which you'll turn on again.
+Copy everything on the card to a new folder on your computer. This can take a while over the network. When it's done, check that FileZilla's **Failed transfers** tab is empty.
 
 !!! note "Going back to MillenniumOS"
-    The upgrade puts RRF 3.7.1 on the board. Your old card on its own doesn't put RRF 3.6.x back, so ask on our [Discord](https://discord.gg/ya4UUj7ax2) before you go back.
+    The upgrade puts RRF 3.7.1 on the board. Copying your backup to the card doesn't put RRF 3.6.x back on its own, so ask on our [Discord](https://discord.gg/ya4UUj7ax2) before you go back.
 
 ---
 
-## Install nxt on a new SD card
+## Put nxt on the card
 
-Follow [Installing nxt](./install.md) from [Choose your zip](./install.md#choose-your-zip) to [Connect to Duet Web Control](./install.md#connect-to-duet-web-control). Then come back here: don't change anything in nxt's Configuration yet.
+1. [Choose your zip](./install.md#choose-your-zip), download it, and extract it to another new folder on your computer. If your Scylla has the WiFi/Ethernet adapter, change `sys/board.txt` in that folder [as described here](./install.md#if-your-scylla-has-the-wifiethernet-adapter).
+2. On the card, open the `sys` folder and add `.old` to the names of these files, if they're there. You'll set them up again further down.
+    - `network.g`, to `network.g.old`. **Don't skip this one:** with it in place, you may not be able to reach the board after the upgrade.
+    - `estop.g` and `trigger2.g`
+    - `touchprobe.g`
+3. If you have a `user-config.g`, open it and delete any `M950` lines that set up coolant, mist or AUX outputs. The new `outputs.g` sets them up, and a second `M950` for the same pin fails at boot.
+4. Copy everything in the extracted folder to the root of the card, and overwrite the files that are already there. FileZilla asks what to do with the first one: choose **Overwrite** and tick **Always use this action**.
+5. Check that **Failed transfers** is empty. If it isn't, copy those files again before you go on.
 
-The machine is now on its own `Milo` WiFi network, with you connected to it.
+`mos-user-vars.g` (your MillenniumOS settings) and `user-config.g` aren't in the zip, so yours stay. Any changes you made to other files, such as `speed.g` or `toolsetter.g`, are replaced: the old files are in your backup.
+
+!!! warning "With the card in your computer"
+    Merge the folders, don't replace them. On a Mac, **Replace** deletes the folder on the card first, with your settings in it.
+
+??? note "Using a new SD card instead"
+    You can also leave your old card as it is. Follow [Installing nxt](./install.md) with a new card up to [Connect to Duet Web Control](./install.md#connect-to-duet-web-control). Then upload `mos-user-vars.g` and `user-config.g` (without the `M950` lines above) from your backup to the `sys` folder, in **Files → Explorer**, and restart the board (send `M999`). Carry on from [Check that your settings came across](#check-that-your-settings-came-across).
 
 ---
 
-## Bring your files across
+## Start nxt
 
-In DWC, go to **Files → Explorer**, open the `sys` folder and click the upload button (the cloud). Upload these from your backup:
+Turn the machine off and on again. It installs RRF, updates the WiFi module and restarts, as in [First boot](./install.md#first-boot). This can take 5–10 minutes.
 
-1. `mos-user-vars.g`.
-2. `user-config.g`, after you've checked it on your computer: delete any `M950` lines that set up coolant, mist or AUX outputs. The new `outputs.g` sets them up, and a second `M950` for the same pin fails at boot.
+The machine is then on its own `Milo` WiFi network. Connect to it as in [Connect to Duet Web Control](./install.md#connect-to-duet-web-control).
 
-Leave `network.g` for now: it comes with [joining your WiFi network](#join-your-wifi-network-again).
+---
 
-Then restart the board (send `M999`). As it starts, nxt imports your MillenniumOS settings and saves them in `nxt-user-vars.g`.
+## Check that your settings came across
 
-Open **Control → nxt → Configuration**. The touch probe, toolsetter and spindle should show your MillenniumOS values.
+At its first boot, nxt imports your MillenniumOS settings and saves them in `nxt-user-vars.g`.
+
+Open **Control → nxt → Configuration**. If **nxt** isn't under **Control**, start it in **Settings → Plugins**. The touch probe, toolsetter and spindle should show your MillenniumOS values. Don't change anything here yet.
+
+In **Files → Explorer**, open the `macros` folder and delete the `MillenniumOS` folder, if it's there. Its macros don't work with nxt.
 
 !!! tip "If the settings didn't come across"
     nxt imports only when there's no `nxt-user-vars.g` yet, so it won't import after its Configuration has been saved. To import again, delete `nxt-user-vars.g` from the `sys` folder in **Files → Explorer** and restart. nxt's settings then start from your MillenniumOS values again.
@@ -88,7 +113,7 @@ The WiFi module was updated, and it may have lost your network's name and passwo
 M587 S"your WiFi SSID" P"your WiFi password"
 ```
 
-A green line means it worked. Then, in the `sys` folder, upload `network.g` from your backup, or if you didn't have one, rename `network.g.example` to `network.g`. Restart the board (send `M999`): it joins your network. [Join your WiFi network](./install.md#join-your-wifi-network-optional) says how to find its address.
+A green line means it worked. Then, in the `sys` folder, rename `network.g.old` back to `network.g`, or if you didn't have one, rename `network.g.example` to `network.g`. Restart the board (send `M999`): it joins your network. [Join your WiFi network](./install.md#join-your-wifi-network-optional) says how to find its address.
 
 ---
 
@@ -97,7 +122,7 @@ A green line means it worked. Then, in the `sys` folder, upload `network.g` from
 The new zip's `touchprobe.g.example`, `toolsetter.g` and Safety Net files work as before, so set them up the same way:
 
 - If you used a touch probe, rename `touchprobe.g.example` to `touchprobe.g`.
-- If you changed the pin in your old `touchprobe.g` or `toolsetter.g` (adding or removing a `!`), make the same change in the new file.
+- If you changed the pin in your old `touchprobe.g` (now `touchprobe.g.old`) or `toolsetter.g` (in your backup), by adding or removing a `!`, make the same change in the new file.
 - If you used Safety Net, turn it on again: rename `estop.g.example` to `estop.g` and `trigger2.g.example` to `trigger2.g`.
 
 Then restart the board (send `M999`). The board reads these files only as it starts.
