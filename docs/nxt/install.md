@@ -33,7 +33,7 @@ Check which machine you have:
 **Miley 2.0:** only the table moves, on fixed rails. The X motor is underneath.
 
 ![Milo 1.5, on a base of aluminium extrusions](../milo_1.5/img/milo-1.5.jpg)
-**Milo 1.5:** the base and column are made of aluminium extrusions.
+**Milo 1.5:** the base platform is made of aluminium extrusions.
 
 </div>
 
