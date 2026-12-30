@@ -2397,6 +2397,11 @@
 </ul>
 <p>Coming from MillenniumOS? Follow <a href="../upgrade_from_millenniumos/">Upgrading from MillenniumOS</a> instead: it keeps your MillenniumOS settings.</p>
 <div class="admonition warning">
+<p class="admonition-title">Check your wiring first</p>
+<p>This page assumes your Scylla is wired as in the <a href="https://github.com/MillenniumMachines/Universal-Electronics-Box/blob/main/Millennium%20Universal%20CNC%20wiring.pdf">Millennium Universal CNC wiring PDF</a>. The configuration only works with those connections. If yours are different, an axis may not stop at its endstop, or the E-stop may not work. Compare your wiring with the PDF before you start.</p>
+<p><strong>Milo 1.5:</strong> the PDF is for the 2.0 and 1.6, but the 1.5 configuration uses the same connectors, except for the E-stop signal: that goes to <code>extin0</code> (PB7), not to PC6 on <strong>X-MAX</strong>. It also expects normally closed (NC) endstop switches. <a href="https://ldomotion.com/guides/milo-cnc-v15-wiring-guide">LDO's wiring guide</a> uses other connectors, so go by the PDF.</p>
+</div>
+<div class="admonition warning">
 <p class="admonition-title">Prerelease for testing</p>
 <p>nxt 0.7.0 is a release candidate, and the configurations that come with it are a prerelease for testing. They aren't tested on every machine yet. If something doesn't work, or you have a suggestion, open an issue in <a href="https://github.com/MillenniumMachines/RRF-Configs/issues"><abbr title="RepRapFirmware">RRF</abbr>-Configs</a> or <a href="https://github.com/MillenniumMachines/MOS-nxt/issues">MOS-nxt</a>.</p>
 </div>
