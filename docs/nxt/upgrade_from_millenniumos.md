@@ -56,7 +56,18 @@ Or turn the machine off, and put the card in your computer. The steps below are 
 
 ## Back up your SD card
 
-Copy everything on the card to a new folder on your computer. This can take a while over the network. When it's done, check that FileZilla's **Failed transfers** tab is empty.
+Over the network, do both of these. With the card in your computer, copy everything on it to a new folder instead.
+
+**1. Your settings, with DWC.** They're all in the `sys` folder:
+
+1. In DWC, go to **Files → System** and tick the box at the top of the list to select everything.
+2. Untick the folders (`mos`, and `arborctl` if you have it). DWC can't put folders in a ZIP.
+3. Right-click one of the selected files, choose **Download as ZIP**, and keep the ZIP.
+
+**2. The whole card, with FileZilla.** This adds your jobs and macros. Close DWC, then copy everything on the card to a new folder on your computer. This can take a while. When it's done, check that the **Failed transfers** tab is empty.
+
+!!! note "FTP can miss files"
+    RRF has a bug: when a folder holds a lot of files (from about 100), the end of its file list can be cut off over FTP. Those files aren't copied, and FileZilla doesn't show an error. DWC shows the whole list, which is why your settings are downloaded there. If you have a lot of jobs, compare the `gcodes` folder in your backup with **Files → Jobs** in DWC.
 
 !!! note "Going back to MillenniumOS"
     The upgrade puts RRF 3.7.1 on the board. Copying your backup to the card doesn't put RRF 3.6.x back on its own, so ask on our [Discord](https://discord.gg/ya4UUj7ax2) before you go back.
@@ -66,7 +77,7 @@ Copy everything on the card to a new folder on your computer. This can take a wh
 ## Put nxt on the card
 
 1. [Choose your zip](./install.md#choose-your-zip), download it, and extract it to another new folder on your computer. If your Scylla has the WiFi/Ethernet adapter, change `sys/board.txt` in that folder [as described here](./install.md#if-your-scylla-has-the-wifiethernet-adapter).
-2. On the card, open the `sys` folder and add `.old` to the names of these files, if they're there. You'll set them up again further down.
+2. On the card, open the `sys` folder and add `.old` to the names of these files, if they're there. If one isn't in FileZilla's list, look in **Files → System** in DWC before you skip it: you can rename it there too. You'll set these files up again further down.
     - `network.g`, to `network.g.old`. **Don't skip this one:** with it in place, you may not be able to reach the board after the upgrade.
     - `estop.g` and `trigger2.g`
     - `touchprobe.g`
