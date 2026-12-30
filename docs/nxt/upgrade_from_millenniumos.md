@@ -12,7 +12,7 @@ What changes:
 - nxt has its own CAM posts. MillenniumOS's post isn't for nxt.
 
 !!! warning "Check your wiring first"
-    The new configuration replaces your old one, and assumes your Scylla is wired as in the [Millennium Universal CNC wiring PDF](https://github.com/MillenniumMachines/Universal-Electronics-Box/blob/main/Millennium%20Universal%20CNC%20wiring.pdf). A machine that works now can still be wired differently, if its old configuration was changed to match. Compare your wiring with the PDF before you start. For a Milo 1.5, see also the wiring note in [Installing nxt](./install.md).
+    The new configuration replaces your old one, and assumes your Scylla is wired as in the [Millennium Universal CNC wiring PDF](https://github.com/MillenniumMachines/Universal-Electronics-Box/blob/main/Millennium%20Universal%20CNC%20wiring.pdf). A machine that works now can still be wired differently, if its old configuration was changed to match. Compare your wiring with the PDF before you start and adjust as needed if there are differences. For a Milo 1.5, see also the wiring note in [Installing nxt](./install.md).
 
 !!! warning "Prerelease for testing"
     nxt 0.7.0 is a release candidate, and the configurations that come with it are a prerelease for testing. Keep your backup until nxt works on your machine.
