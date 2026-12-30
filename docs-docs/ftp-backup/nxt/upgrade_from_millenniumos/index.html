@@ -2266,7 +2266,18 @@
 <p>Or turn the machine off, and put the card in your computer. The steps below are the same.</p>
 <hr />
 <h2 id="back-up-your-sd-card">Back up your SD card</h2>
-<p>Copy everything on the card to a new folder on your computer. This can take a while over the network. When it's done, check that FileZilla's <strong>Failed transfers</strong> tab is empty.</p>
+<p>Over the network, do both of these. With the card in your computer, copy everything on it to a new folder instead.</p>
+<p><strong>1. Your settings, with <abbr title="Duet Web Control">DWC</abbr>.</strong> They're all in the <code>sys</code> folder:</p>
+<ol>
+<li>In <abbr title="Duet Web Control">DWC</abbr>, go to <strong>Files → System</strong> and tick the box at the top of the list to select everything.</li>
+<li>Untick the folders (<code>mos</code>, and <code>arborctl</code> if you have it). <abbr title="Duet Web Control">DWC</abbr> can't put folders in a ZIP.</li>
+<li>Right-click one of the selected files, choose <strong>Download as ZIP</strong>, and keep the ZIP.</li>
+</ol>
+<p><strong>2. The whole card, with FileZilla.</strong> This adds your jobs and macros. Close <abbr title="Duet Web Control">DWC</abbr>, then copy everything on the card to a new folder on your computer. This can take a while. When it's done, check that the <strong>Failed transfers</strong> tab is empty.</p>
+<div class="admonition note">
+<p class="admonition-title">FTP can miss files</p>
+<p><abbr title="RepRapFirmware">RRF</abbr> has a bug: when a folder holds a lot of files (from about 100), the end of its file list can be cut off over FTP. Those files aren't copied, and FileZilla doesn't show an error. <abbr title="Duet Web Control">DWC</abbr> shows the whole list, which is why your settings are downloaded there. If you have a lot of jobs, compare the <code>gcodes</code> folder in your backup with <strong>Files → Jobs</strong> in <abbr title="Duet Web Control">DWC</abbr>.</p>
+</div>
 <div class="admonition note">
 <p class="admonition-title">Going back to MillenniumOS</p>
 <p>The upgrade puts <abbr title="RepRapFirmware">RRF</abbr> 3.7.1 on the board. Copying your backup to the card doesn't put <abbr title="RepRapFirmware">RRF</abbr> 3.6.x back on its own, so ask on our <a href="https://discord.gg/ya4UUj7ax2">Discord</a> before you go back.</p>
@@ -2275,7 +2286,7 @@
 <h2 id="put-nxt-on-the-card">Put nxt on the card</h2>
 <ol>
 <li><a href="../install/#choose-your-zip">Choose your zip</a>, download it, and extract it to another new folder on your computer. If your Scylla has the WiFi/Ethernet adapter, change <code>sys/board.txt</code> in that folder <a href="../install/#if-your-scylla-has-the-wifiethernet-adapter">as described here</a>.</li>
-<li>On the card, open the <code>sys</code> folder and add <code>.old</code> to the names of these files, if they're there. You'll set them up again further down.<ul>
+<li>On the card, open the <code>sys</code> folder and add <code>.old</code> to the names of these files, if they're there. If one isn't in FileZilla's list, look in <strong>Files → System</strong> in <abbr title="Duet Web Control">DWC</abbr> before you skip it: you can rename it there too. You'll set these files up again further down.<ul>
 <li><code>network.g</code>, to <code>network.g.old</code>. <strong>Don't skip this one:</strong> with it in place, you may not be able to reach the board after the upgrade.</li>
 <li><code>estop.g</code> and <code>trigger2.g</code></li>
 <li><code>touchprobe.g</code></li>
