@@ -2228,7 +2228,8 @@
 <li>nxt has its own CAM posts. MillenniumOS's post isn't for nxt.</li>
 </ul>
 <div class="admonition warning">
-<p class="admonition-title">Check your wiring first</p>
+<p class="admonition-title">Check your mainboard and wiring first</p>
+<p><strong>You need a BTT Scylla V1.0 mainboard.</strong> A Milo 1.5 with the LDO kit's own mainboard, the Mellow FLY CDYv3, can't run nxt, because <abbr title="RepRapFirmware">RRF</abbr> 3.7 no longer supports that board. Stay on MillenniumOS, or replace the board with a Scylla and follow <a href="../install/">Installing nxt</a>.</p>
 <p>The new configuration replaces your old one, and assumes your Scylla is wired as in the <a href="https://github.com/MillenniumMachines/Universal-Electronics-Box/blob/main/Millennium%20Universal%20CNC%20wiring.pdf">Millennium Universal CNC wiring PDF</a>. A machine that works now can still be wired differently, if its old configuration was changed to match. Compare your wiring with the PDF before you start and adjust as needed if there are differences. For a Milo 1.5, see also the wiring note in <a href="../install/">Installing nxt</a>.</p>
 </div>
 <div class="admonition warning">
@@ -2334,7 +2335,7 @@
 <ul>
 <li>If you used a touch probe, rename <code>touchprobe.g.example</code> to <code>touchprobe.g</code>.</li>
 <li>If you changed the pin in your old <code>touchprobe.g</code> (now <code>touchprobe.g.old</code>) or <code>toolsetter.g</code> (in your backup), by adding or removing a <code>!</code>, make the same change in the new file.</li>
-<li>If you used Safety Net, turn it on again: rename <code>estop.g.example</code> to <code>estop.g</code> and <code>trigger2.g.example</code> to <code>trigger2.g</code>.</li>
+<li>If you used Safety Net, turn it on again: rename <code>estop.g.example</code> to <code>estop.g</code> and <code>trigger2.g.example</code> to <code>trigger2.g</code>. On a Milo 1.5, <code>estop.g.example</code> expects the E-stop on <code>extin0</code> (PB7): if yours is on <strong>X-MAX</strong> as in the wiring PDF, change <code>C"extin0"</code> to <code>C"PC_6"</code> in that file first.</li>
 </ul>
 <p>Then restart the board (send <code>M999</code>). The board reads these files only as it starts.</p>
 <p>If you turned Safety Net on again, open nxt's <strong>Configuration</strong> after the restart, turn on <strong>Machine Power</strong> and click <strong>Save Configuration</strong>. Until the board restarts, nxt shows the E-stop input as not set up.</p>
