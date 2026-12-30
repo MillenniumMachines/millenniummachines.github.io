@@ -12,6 +12,15 @@ This page is for a Milo 2.0, Miley 2.0 or Milo 1.5 (LDO kit) with a BTT Scylla V
 
 Coming from MillenniumOS? Follow [Upgrading from MillenniumOS](./upgrade_from_millenniumos.md) instead: it keeps your MillenniumOS settings.
 
+!!! warning "Check your mainboard and wiring first"
+    **You need a BTT Scylla V1.0 mainboard.** The zips on this page don't work on any other board.
+
+    This page assumes your Scylla is wired as in the [Millennium Universal CNC wiring PDF](https://github.com/MillenniumMachines/Universal-Electronics-Box/blob/main/Millennium%20Universal%20CNC%20wiring.pdf). The default configuration only works with those connections. If yours are different, an axis may not stop at its endstop, or the E-stop may not work. Compare your wiring with the PDF before you start and adjust as needed if there are differences.
+
+    **Milo 1.5 from LDO kit:** you can't use nxt with the kit's own mainboard, the Mellow FLY CDYv3. nxt needs RRF 3.7.1, and RRF 3.7 no longer supports that board. Replace it with a Scylla, or stay on MillenniumOS: the last zips for the FLY are in [`v12.11.26-stable`](https://github.com/MillenniumMachines/RRF-Configs/releases/tag/v12.11.26-stable).
+
+    Wire the Scylla in a 1.5 as in the PDF, not as in [LDO's wiring guide](https://ldomotion.com/guides/milo-cnc-v15-wiring-guide), which uses other connectors.
+
 !!! warning "Prerelease for testing"
     nxt 0.7.0 is a release candidate, and the configurations that come with it are a prerelease for testing. They aren't tested on every machine yet. If something doesn't work, or you have a suggestion, open an issue in [RRF-Configs](https://github.com/MillenniumMachines/RRF-Configs/issues) or [MOS-nxt](https://github.com/MillenniumMachines/MOS-nxt/issues).
 
@@ -165,7 +174,7 @@ If you can't reach the board, take out the SD card, change the line back to `M55
 Before you set up nxt, check that the machine reads its inputs and moves the right way. Don't home or move any axis until you reach these checks.
 
 - **Milo 2.0 and Miley 2.0:** on [Installing RRF](../milo_2.0/install_rrf.md), work through [What the configuration sets up](../milo_2.0/install_rrf.md#what-the-configuration-sets-up), [Emergency stop (Safety Net)](../milo_2.0/install_rrf.md#emergency-stop-safety-net), [Touch probe and toolsetter](../milo_2.0/install_rrf.md#touch-probe-and-toolsetter) and [Check inputs and motion before first use](../milo_2.0/install_rrf.md#check-inputs-and-motion-before-first-use). Then come back here.
-- **Milo 1.5:** work through the 1.5 manual's [Pre-Flight Checks](../milo_1.5/manual/chapters/110_pre_flight_checks.md). The 1.5 zip has the same Safety Net files as the 2.0 zips, with its own E-stop input in `estop.g.example`. To use Safety Net, turn it on and test it as in [Emergency stop (Safety Net)](../milo_2.0/install_rrf.md#emergency-stop-safety-net). For the touch probe and toolsetter, follow [Touch probe and toolsetter](../milo_2.0/install_rrf.md#touch-probe-and-toolsetter): the pins and the rule for the `!` are the same.
+- **Milo 1.5:** work through the 1.5 manual's [Pre-Flight Checks](../milo_1.5/manual/chapters/110_pre_flight_checks.md). The 1.5 zip has the same Safety Net files as the 2.0 zips, but its `estop.g.example` expects the E-stop on `extin0` (PB7). If yours is on **X-MAX** as in the PDF, change `C"extin0"` to `C"PC_6"` in that file before you turn Safety Net on. To use Safety Net, turn it on and test it as in [Emergency stop (Safety Net)](../milo_2.0/install_rrf.md#emergency-stop-safety-net). For the touch probe and toolsetter, follow [Touch probe and toolsetter](../milo_2.0/install_rrf.md#touch-probe-and-toolsetter): the pins and the rule for the `!` are the same.
 
 ---
 
