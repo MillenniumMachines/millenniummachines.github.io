@@ -2397,6 +2397,13 @@
 </ul>
 <p>Coming from MillenniumOS? Follow <a href="../upgrade_from_millenniumos/">Upgrading from MillenniumOS</a> instead: it keeps your MillenniumOS settings.</p>
 <div class="admonition warning">
+<p class="admonition-title">Check your mainboard and wiring first</p>
+<p><strong>You need a BTT Scylla V1.0 mainboard.</strong> The zips on this page don't work on any other board.</p>
+<p>This page assumes your Scylla is wired as in the <a href="https://github.com/MillenniumMachines/Universal-Electronics-Box/blob/main/Millennium%20Universal%20CNC%20wiring.pdf">Millennium Universal CNC wiring PDF</a>. The default configuration only works with those connections. If yours are different, an axis may not stop at its endstop, or the E-stop may not work. Compare your wiring with the PDF before you start and adjust as needed if there are differences.</p>
+<p><strong>Milo 1.5 from LDO kit:</strong> you can't use nxt with the kit's own mainboard, the Mellow FLY CDYv3. nxt needs <abbr title="RepRapFirmware">RRF</abbr> 3.7.1, and <abbr title="RepRapFirmware">RRF</abbr> 3.7 no longer supports that board. Replace it with a Scylla, or stay on MillenniumOS: the last zips for the FLY are in <a href="https://github.com/MillenniumMachines/RRF-Configs/releases/tag/v12.11.26-stable"><code>v12.11.26-stable</code></a>.</p>
+<p>Wire the Scylla in a 1.5 as in the PDF, not as in <a href="https://ldomotion.com/guides/milo-cnc-v15-wiring-guide">LDO's wiring guide</a>, which uses other connectors.</p>
+</div>
+<div class="admonition warning">
 <p class="admonition-title">Prerelease for testing</p>
 <p>nxt 0.7.0 is a release candidate, and the configurations that come with it are a prerelease for testing. They aren't tested on every machine yet. If something doesn't work, or you have a suggestion, open an issue in <a href="https://github.com/MillenniumMachines/RRF-Configs/issues"><abbr title="RepRapFirmware">RRF</abbr>-Configs</a> or <a href="https://github.com/MillenniumMachines/MOS-nxt/issues">MOS-nxt</a>.</p>
 </div>
@@ -2509,7 +2516,7 @@ Password: millenniummachines
 <p>Before you set up nxt, check that the machine reads its inputs and moves the right way. Don't home or move any axis until you reach these checks.</p>
 <ul>
 <li><strong>Milo 2.0 and Miley 2.0:</strong> on <a href="../../milo_2.0/install_rrf/">Installing <abbr title="RepRapFirmware">RRF</abbr></a>, work through <a href="../../milo_2.0/install_rrf/#what-the-configuration-sets-up">What the configuration sets up</a>, <a href="../../milo_2.0/install_rrf/#emergency-stop-safety-net">Emergency stop (Safety Net)</a>, <a href="../../milo_2.0/install_rrf/#touch-probe-and-toolsetter">Touch probe and toolsetter</a> and <a href="../../milo_2.0/install_rrf/#check-inputs-and-motion-before-first-use">Check inputs and motion before first use</a>. Then come back here.</li>
-<li><strong>Milo 1.5:</strong> work through the 1.5 manual's <a href="../../milo_1.5/manual/chapters/110_pre_flight_checks/">Pre-Flight Checks</a>. The 1.5 zip has the same Safety Net files as the 2.0 zips, with its own E-stop input in <code>estop.g.example</code>. To use Safety Net, turn it on and test it as in <a href="../../milo_2.0/install_rrf/#emergency-stop-safety-net">Emergency stop (Safety Net)</a>. For the touch probe and toolsetter, follow <a href="../../milo_2.0/install_rrf/#touch-probe-and-toolsetter">Touch probe and toolsetter</a>: the pins and the rule for the <code>!</code> are the same.</li>
+<li><strong>Milo 1.5:</strong> work through the 1.5 manual's <a href="../../milo_1.5/manual/chapters/110_pre_flight_checks/">Pre-Flight Checks</a>. The 1.5 zip has the same Safety Net files as the 2.0 zips, but its <code>estop.g.example</code> expects the E-stop on <code>extin0</code> (PB7). If yours is on <strong>X-MAX</strong> as in the PDF, change <code>C"extin0"</code> to <code>C"PC_6"</code> in that file before you turn Safety Net on. To use Safety Net, turn it on and test it as in <a href="../../milo_2.0/install_rrf/#emergency-stop-safety-net">Emergency stop (Safety Net)</a>. For the touch probe and toolsetter, follow <a href="../../milo_2.0/install_rrf/#touch-probe-and-toolsetter">Touch probe and toolsetter</a>: the pins and the rule for the <code>!</code> are the same.</li>
 </ul>
 <hr />
 <h2 id="first-nxt-setup">First nxt setup</h2>

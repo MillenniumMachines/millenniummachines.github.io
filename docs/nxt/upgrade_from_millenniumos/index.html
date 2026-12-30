@@ -1773,6 +1773,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#connect-to-your-sd-card" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connect to your SD card
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#back-up-your-sd-card" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1784,10 +1795,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#install-nxt-on-a-new-sd-card" class="md-nav__link">
+  <a href="#put-nxt-on-the-card" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Install nxt on a new SD card
+        Put nxt on the card
       
     </span>
   </a>
@@ -1795,10 +1806,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#bring-your-files-across" class="md-nav__link">
+  <a href="#start-nxt" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Bring your files across
+        Start nxt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-that-your-settings-came-across" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check that your settings came across
       
     </span>
   </a>
@@ -2085,6 +2107,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#connect-to-your-sd-card" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connect to your SD card
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#back-up-your-sd-card" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2096,10 +2129,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#install-nxt-on-a-new-sd-card" class="md-nav__link">
+  <a href="#put-nxt-on-the-card" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Install nxt on a new SD card
+        Put nxt on the card
       
     </span>
   </a>
@@ -2107,10 +2140,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#bring-your-files-across" class="md-nav__link">
+  <a href="#start-nxt" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Bring your files across
+        Start nxt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-that-your-settings-came-across" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check that your settings came across
       
     </span>
   </a>
@@ -2184,8 +2228,13 @@
 <li>nxt has its own CAM posts. MillenniumOS's post isn't for nxt.</li>
 </ul>
 <div class="admonition warning">
+<p class="admonition-title">Check your mainboard and wiring first</p>
+<p><strong>You need a BTT Scylla V1.0 mainboard.</strong> A Milo 1.5 with the LDO kit's own mainboard, the Mellow FLY CDYv3, can't run nxt, because <abbr title="RepRapFirmware">RRF</abbr> 3.7 no longer supports that board. Stay on MillenniumOS, or replace the board with a Scylla and follow <a href="../install/">Installing nxt</a>.</p>
+<p>The new configuration replaces your old one, and assumes your Scylla is wired as in the <a href="https://github.com/MillenniumMachines/Universal-Electronics-Box/blob/main/Millennium%20Universal%20CNC%20wiring.pdf">Millennium Universal CNC wiring PDF</a>. A machine that works now can still be wired differently, if its old configuration was changed to match. Compare your wiring with the PDF before you start and adjust as needed if there are differences. For a Milo 1.5, see also the wiring note in <a href="../install/">Installing nxt</a>.</p>
+</div>
+<div class="admonition warning">
 <p class="admonition-title">Prerelease for testing</p>
-<p>nxt 0.7.0 is a release candidate, and the configurations that come with it are a prerelease for testing. Keep your old SD card as it is until nxt works on your machine.</p>
+<p>nxt 0.7.0 is a release candidate, and the configurations that come with it are a prerelease for testing. Keep your backup until nxt works on your machine.</p>
 </div>
 <hr />
 <h2 id="what-nxt-keeps-from-millenniumos">What nxt keeps from MillenniumOS</h2>
@@ -2206,34 +2255,70 @@
 <li>the coolant outputs: the new configuration numbers them <strong>Coolant (P3)</strong> and <strong>Mist (P4)</strong>, which may not be the numbers MillenniumOS used</li>
 </ul>
 <hr />
+<h2 id="connect-to-your-sd-card">Connect to your SD card</h2>
+<p>You keep using the SD card you have. You copy its files to your computer as a backup, then copy the new files onto it.</p>
+<p>You can do both over the network with FTP, so the card stays in the machine:</p>
+<ol>
+<li>
+<p>FTP is off in the MillenniumOS configurations. Send this in the console to turn it on until the next restart:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">M586 </span><span class="k">P</span><span class="m">1</span><span class="w"> </span><span class="k">S</span><span class="m">1</span>
+</code></pre></div>
+</li>
+<li>
+<p>Set up FileZilla with TeamGloomy's <a href="https://teamgloomy.github.io/filezilla.html">FileZilla guide</a>, and connect. The host is the address you open <abbr title="Duet Web Control">DWC</abbr> with, without <code>http://</code>. The card's files are on the <strong>Remote site</strong> side.</p>
+</li>
+</ol>
+<p>Or turn the machine off, and put the card in your computer. The steps below are the same.</p>
+<hr />
 <h2 id="back-up-your-sd-card">Back up your SD card</h2>
-<p>Turn the machine off, take out the SD card, and copy everything on it to a folder on your computer. Then put the card away and use a new one: if anything goes wrong, you can go back to it.</p>
-<p>From the backup, you'll need these files from the <code>sys</code> folder, if they're there:</p>
-<ul>
-<li><code>mos-user-vars.g</code>: your MillenniumOS settings.</li>
-<li><code>network.g</code>: your WiFi network settings.</li>
-<li><code>user-config.g</code>: your own additions, such as calibrated steps per mm (<code>M92</code>) and backlash (<code>M425</code>).</li>
-<li><code>touchprobe.g</code> and <code>toolsetter.g</code>: only to see whether you changed a pin. You'll make the same change in the new files.</li>
-</ul>
-<p><code>estop.g</code> and <code>trigger2.g</code> stay behind: the new zip has its own, which you'll turn on again.</p>
+<p>Over the network, do both of these. With the card in your computer, copy everything on it to a new folder instead.</p>
+<p><strong>1. Your settings, with <abbr title="Duet Web Control">DWC</abbr>.</strong> They're all in the <code>sys</code> folder:</p>
+<ol>
+<li>In <abbr title="Duet Web Control">DWC</abbr>, go to <strong>Files → System</strong> and tick the box at the top of the list to select everything.</li>
+<li>Untick the folders (<code>mos</code>, and <code>arborctl</code> if you have it). <abbr title="Duet Web Control">DWC</abbr> can't put folders in a ZIP.</li>
+<li>Right-click one of the selected files, choose <strong>Download as ZIP</strong>, and keep the ZIP.</li>
+</ol>
+<p><strong>2. The whole card, with FileZilla.</strong> This adds your jobs and macros. Close <abbr title="Duet Web Control">DWC</abbr>, then copy everything on the card to a new folder on your computer. This can take a while. When it's done, check that the <strong>Failed transfers</strong> tab is empty.</p>
+<div class="admonition note">
+<p class="admonition-title">FTP can miss files</p>
+<p><abbr title="RepRapFirmware">RRF</abbr> has a bug: when a folder holds a lot of files (from about 100), the end of its file list can be cut off over FTP. Those files aren't copied, and FileZilla doesn't show an error. <abbr title="Duet Web Control">DWC</abbr> shows the whole list, which is why your settings are downloaded there. If you have a lot of jobs, compare the <code>gcodes</code> folder in your backup with <strong>Files → Jobs</strong> in <abbr title="Duet Web Control">DWC</abbr>.</p>
+</div>
 <div class="admonition note">
 <p class="admonition-title">Going back to MillenniumOS</p>
-<p>The upgrade puts <abbr title="RepRapFirmware">RRF</abbr> 3.7.1 on the board. Your old card on its own doesn't put <abbr title="RepRapFirmware">RRF</abbr> 3.6.x back, so ask on our <a href="https://discord.gg/ya4UUj7ax2">Discord</a> before you go back.</p>
+<p>The upgrade puts <abbr title="RepRapFirmware">RRF</abbr> 3.7.1 on the board. Copying your backup to the card doesn't put <abbr title="RepRapFirmware">RRF</abbr> 3.6.x back on its own, so ask on our <a href="https://discord.gg/ya4UUj7ax2">Discord</a> before you go back.</p>
 </div>
 <hr />
-<h2 id="install-nxt-on-a-new-sd-card">Install nxt on a new SD card</h2>
-<p>Follow <a href="../install/">Installing nxt</a> from <a href="../install/#choose-your-zip">Choose your zip</a> to <a href="../install/#connect-to-duet-web-control">Connect to Duet Web Control</a>. Then come back here: don't change anything in nxt's Configuration yet.</p>
-<p>The machine is now on its own <code>Milo</code> WiFi network, with you connected to it.</p>
-<hr />
-<h2 id="bring-your-files-across">Bring your files across</h2>
-<p>In <abbr title="Duet Web Control">DWC</abbr>, go to <strong>Files → Explorer</strong>, open the <code>sys</code> folder and click the upload button (the cloud). Upload these from your backup:</p>
+<h2 id="put-nxt-on-the-card">Put nxt on the card</h2>
 <ol>
-<li><code>mos-user-vars.g</code>.</li>
-<li><code>user-config.g</code>, after you've checked it on your computer: delete any <code>M950</code> lines that set up coolant, mist or AUX outputs. The new <code>outputs.g</code> sets them up, and a second <code>M950</code> for the same pin fails at boot.</li>
+<li><a href="../install/#choose-your-zip">Choose your zip</a>, download it, and extract it to another new folder on your computer. If your Scylla has the WiFi/Ethernet adapter, change <code>sys/board.txt</code> in that folder <a href="../install/#if-your-scylla-has-the-wifiethernet-adapter">as described here</a>.</li>
+<li>On the card, open the <code>sys</code> folder and add <code>.old</code> to the names of these files, if they're there. If one isn't in FileZilla's list, look in <strong>Files → System</strong> in <abbr title="Duet Web Control">DWC</abbr> before you skip it: you can rename it there too. You'll set these files up again further down.<ul>
+<li><code>network.g</code>, to <code>network.g.old</code>. <strong>Don't skip this one:</strong> with it in place, you may not be able to reach the board after the upgrade.</li>
+<li><code>estop.g</code> and <code>trigger2.g</code></li>
+<li><code>touchprobe.g</code></li>
+</ul>
+</li>
+<li>If you have a <code>user-config.g</code>, open it and delete any <code>M950</code> lines that set up coolant, mist or AUX outputs. The new <code>outputs.g</code> sets them up, and a second <code>M950</code> for the same pin fails at boot.</li>
+<li>Copy everything in the extracted folder to the root of the card, and overwrite the files that are already there. FileZilla asks what to do with the first one: choose <strong>Overwrite</strong> and tick <strong>Always use this action</strong>.</li>
+<li>Check that <strong>Failed transfers</strong> is empty. If it isn't, copy those files again before you go on.</li>
 </ol>
-<p>Leave <code>network.g</code> for now: it comes with <a href="#join-your-wifi-network-again">joining your WiFi network</a>.</p>
-<p>Then restart the board (send <code>M999</code>). As it starts, nxt imports your MillenniumOS settings and saves them in <code>nxt-user-vars.g</code>.</p>
-<p>Open <strong>Control → nxt → Configuration</strong>. The touch probe, toolsetter and spindle should show your MillenniumOS values.</p>
+<p><code>mos-user-vars.g</code> (your MillenniumOS settings) and <code>user-config.g</code> aren't in the zip, so yours stay. Any changes you made to other files, such as <code>speed.g</code> or <code>toolsetter.g</code>, are replaced: the old files are in your backup.</p>
+<div class="admonition warning">
+<p class="admonition-title">With the card in your computer</p>
+<p>Merge the folders, don't replace them. On a Mac, <strong>Replace</strong> deletes the folder on the card first, with your settings in it.</p>
+</div>
+<details class="note">
+<summary>Using a new SD card instead</summary>
+<p>You can also leave your old card as it is. Follow <a href="../install/">Installing nxt</a> with a new card up to <a href="../install/#connect-to-duet-web-control">Connect to Duet Web Control</a>. Then upload <code>mos-user-vars.g</code> and <code>user-config.g</code> (without the <code>M950</code> lines above) from your backup to the <code>sys</code> folder, in <strong>Files → Explorer</strong>, and restart the board (send <code>M999</code>). Carry on from <a href="#check-that-your-settings-came-across">Check that your settings came across</a>.</p>
+</details>
+<hr />
+<h2 id="start-nxt">Start nxt</h2>
+<p>Turn the machine off and on again. It installs <abbr title="RepRapFirmware">RRF</abbr>, updates the WiFi module and restarts, as in <a href="../install/#first-boot">First boot</a>. This can take 5–10 minutes.</p>
+<p>The machine is then on its own <code>Milo</code> WiFi network. Connect to it as in <a href="../install/#connect-to-duet-web-control">Connect to Duet Web Control</a>.</p>
+<hr />
+<h2 id="check-that-your-settings-came-across">Check that your settings came across</h2>
+<p>At its first boot, nxt imports your MillenniumOS settings and saves them in <code>nxt-user-vars.g</code>.</p>
+<p>Open <strong>Control → nxt → Configuration</strong>. If <strong>nxt</strong> isn't under <strong>Control</strong>, start it in <strong>Settings → Plugins</strong>. The touch probe, toolsetter and spindle should show your MillenniumOS values. Don't change anything here yet.</p>
+<p>In <strong>Files → Explorer</strong>, open the <code>macros</code> folder and delete the <code>MillenniumOS</code> folder, if it's there. Its macros don't work with nxt.</p>
 <div class="admonition tip">
 <p class="admonition-title">If the settings didn't come across</p>
 <p>nxt imports only when there's no <code>nxt-user-vars.g</code> yet, so it won't import after its Configuration has been saved. To import again, delete <code>nxt-user-vars.g</code> from the <code>sys</code> folder in <strong>Files → Explorer</strong> and restart. nxt's settings then start from your MillenniumOS values again.</p>
@@ -2243,14 +2328,14 @@
 <p>The WiFi module was updated, and it may have lost your network's name and password. Send this in the console (with your network name and password):</p>
 <div class="highlight"><pre><span></span><code><span class="nb">M587 </span>S"your WiFi SSID" P"your WiFi password"
 </code></pre></div>
-<p>A green line means it worked. Then, in the <code>sys</code> folder, upload <code>network.g</code> from your backup, or if you didn't have one, rename <code>network.g.example</code> to <code>network.g</code>. Restart the board (send <code>M999</code>): it joins your network. <a href="../install/#join-your-wifi-network-optional">Join your WiFi network</a> says how to find its address.</p>
+<p>A green line means it worked. Then, in the <code>sys</code> folder, rename <code>network.g.old</code> back to <code>network.g</code>, or if you didn't have one, rename <code>network.g.example</code> to <code>network.g</code>. Restart the board (send <code>M999</code>): it joins your network. <a href="../install/#join-your-wifi-network-optional">Join your WiFi network</a> says how to find its address.</p>
 <hr />
 <h2 id="touch-probe-toolsetter-and-safety-net">Touch probe, toolsetter and Safety Net</h2>
 <p>The new zip's <code>touchprobe.g.example</code>, <code>toolsetter.g</code> and Safety Net files work as before, so set them up the same way:</p>
 <ul>
 <li>If you used a touch probe, rename <code>touchprobe.g.example</code> to <code>touchprobe.g</code>.</li>
-<li>If you changed the pin in your old <code>touchprobe.g</code> or <code>toolsetter.g</code> (adding or removing a <code>!</code>), make the same change in the new file.</li>
-<li>If you used Safety Net, turn it on again: rename <code>estop.g.example</code> to <code>estop.g</code> and <code>trigger2.g.example</code> to <code>trigger2.g</code>.</li>
+<li>If you changed the pin in your old <code>touchprobe.g</code> (now <code>touchprobe.g.old</code>) or <code>toolsetter.g</code> (in your backup), by adding or removing a <code>!</code>, make the same change in the new file.</li>
+<li>If you used Safety Net, turn it on again: rename <code>estop.g.example</code> to <code>estop.g</code> and <code>trigger2.g.example</code> to <code>trigger2.g</code>. On a Milo 1.5, <code>estop.g.example</code> expects the E-stop on <code>extin0</code> (PB7): if yours is on <strong>X-MAX</strong> as in the wiring PDF, change <code>C"extin0"</code> to <code>C"PC_6"</code> in that file first.</li>
 </ul>
 <p>Then restart the board (send <code>M999</code>). The board reads these files only as it starts.</p>
 <p>If you turned Safety Net on again, open nxt's <strong>Configuration</strong> after the restart, turn on <strong>Machine Power</strong> and click <strong>Save Configuration</strong>. Until the board restarts, nxt shows the E-stop input as not set up.</p>
