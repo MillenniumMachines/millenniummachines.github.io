@@ -11,7 +11,9 @@ What changes:
 - [nxt](./index.md) replaces MillenniumOS. There's no configuration wizard: nxt has **Configuration** and **Calibration** tabs on its own page in DWC instead.
 - nxt has its own CAM posts. MillenniumOS's post isn't for nxt.
 
-!!! warning "Check your wiring first"
+!!! warning "Check your mainboard and wiring first"
+    **You need a BTT Scylla V1.0 mainboard.** A Milo 1.5 with the LDO kit's own mainboard, the Mellow FLY CDYv3, can't run nxt, because RRF 3.7 no longer supports that board. Stay on MillenniumOS, or replace the board with a Scylla and follow [Installing nxt](./install.md).
+
     The new configuration replaces your old one, and assumes your Scylla is wired as in the [Millennium Universal CNC wiring PDF](https://github.com/MillenniumMachines/Universal-Electronics-Box/blob/main/Millennium%20Universal%20CNC%20wiring.pdf). A machine that works now can still be wired differently, if its old configuration was changed to match. Compare your wiring with the PDF before you start and adjust as needed if there are differences. For a Milo 1.5, see also the wiring note in [Installing nxt](./install.md).
 
 !!! warning "Prerelease for testing"
@@ -137,7 +139,7 @@ The new zip's `touchprobe.g.example`, `toolsetter.g` and Safety Net files work a
 
 - If you used a touch probe, rename `touchprobe.g.example` to `touchprobe.g`.
 - If you changed the pin in your old `touchprobe.g` (now `touchprobe.g.old`) or `toolsetter.g` (in your backup), by adding or removing a `!`, make the same change in the new file.
-- If you used Safety Net, turn it on again: rename `estop.g.example` to `estop.g` and `trigger2.g.example` to `trigger2.g`.
+- If you used Safety Net, turn it on again: rename `estop.g.example` to `estop.g` and `trigger2.g.example` to `trigger2.g`. On a Milo 1.5, `estop.g.example` expects the E-stop on `extin0` (PB7): if yours is on **X-MAX** as in the wiring PDF, change `C"extin0"` to `C"PC_6"` in that file first.
 
 Then restart the board (send `M999`). The board reads these files only as it starts.
 
