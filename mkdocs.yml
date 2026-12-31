@@ -49,8 +49,10 @@ nav:
       - Basement: casa/manual/chapters/50_basement.md
 
   - "Long John Toolsetter":
-    - Sourcing and Print Guild: long-john/bom/sourcing_and_print_guide.md
-    - Assembly Manual: long-john/assembly_manual/assembly_manual.md
+    - Overview: long-john/index.md
+    - 2.0 Build Guide: long-john/build_guide.md
+    - V1 Sourcing and Print Guide: long-john/bom/sourcing_and_print_guide.md
+    - V1 Assembly Manual: long-john/assembly_manual/assembly_manual.md
   - nxt:
     - Overview: nxt/index.md
     - Installing nxt: nxt/install.md

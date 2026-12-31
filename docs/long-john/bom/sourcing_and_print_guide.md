@@ -1,4 +1,7 @@
-# Sourcing Guide
+# Long John V1 Sourcing Guide
+
+!!! info "Building a Milo 2.0 or Miley 2.0?"
+    This page is for the V1 toolsetter, for the Milo 1.5. For the 2.0 version, see the [2.0 Build Guide](../build_guide.md).
 
 ## Kits
 
@@ -36,4 +39,4 @@ Given a 0.4mm nozzle, 100% perimeter line width, 0.2mm layers, and a minimum wal
 ## The Long John Toolsetter
 | **Name** | **Infill** | **Min. Wall Thickness** | **Material** | **Qty** | **Accent Color** |
 |----------|------------|-------------------------|--------------|--------:|----------------------|
-| [Housing](https://github.com/MillenniumMachines/Long-John-Toolsetter/blob/main/stls/Housing.stl)               | 40%  | 1.6mm  | ABS/ASA | 1 | :material-close: No |
+| [Housing](https://github.com/MillenniumMachines/Long-John-Toolsetter/blob/main/V1/stls/Housing.stl)               | 40%  | 1.6mm  | ABS/ASA | 1 | :material-close: No |
