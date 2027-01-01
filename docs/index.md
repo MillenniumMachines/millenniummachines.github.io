@@ -38,8 +38,9 @@
 ### [Long John Toolsetter](./long-john/index.md) - Contact Toolsetter for CNC Machines
 
 - [Github Page](https://github.com/MillenniumMachines/Long-John-Toolsetter)
-- [Sourcing and Print Guide](./long-john/bom/sourcing_and_print_guide.md)
-- [Assembly Manual](./long-john/assembly_manual/assembly_manual.md)
+- [2.0 Build Guide](./long-john/build_guide.md)
+- [V1 Sourcing and Print Guide](./long-john/bom/sourcing_and_print_guide.md)
+- [V1 Assembly Manual](./long-john/assembly_manual/assembly_manual.md)
 
 ### [nxt](./nxt/index.md) - Probing, Tool Changes and Toolsetting for RRF 3.7
 

@@ -1,4 +1,7 @@
-# Long John Assembly Manual
+# Long John V1 Assembly Manual
+
+!!! info "Building a Milo 2.0 or Miley 2.0?"
+    This page is for the V1 toolsetter, for the Milo 1.5. For the 2.0 version, see the [2.0 Build Guide](../build_guide.md).
 
 ## Mechanical Assembly
 
